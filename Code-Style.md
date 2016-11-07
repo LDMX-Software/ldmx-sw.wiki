@@ -22,10 +22,10 @@
     - Define short methods in header files so that they automatically are marked as inline by the compiler.
     - Use an include guard macro name with the style `DIR_CLASS_H_` such as `EVENT_SIMTRACKERHIT_H_`
 - Comments and Doc
-  - Use '/** ... */' to denote Doxygen comments in classes and methods.
+  - Use `/** ... */` to denote Doxygen comments in classes and methods.
 - XML
   - 2 space indent
-  - Do not put a space before '/>'.
+  - Do not put a space before `/>`.
 - CMake
   - 2 space indent
   - Use all lower case macro names e.g.'add_library(someLib)'
