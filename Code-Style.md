@@ -1,0 +1,35 @@
+- All file types 
+  - Try not to use tabs anywhere in the project, including data files (set your editor to replace tabs with spaces).
+- C++
+  - General
+    - 4 space indent
+    - source files have '.cxx' extension
+    - headers have '.h' extension
+    - All C++ code with only a few exceptions should be enclosed within a namespace such as `sim`, `event`, etc.
+  - Brackets
+    - Brackets are always on the same line.
+    - A bracket after a statement should have space after it.
+  - Classes
+    - Class and function names are camelcase.
+    - Class methods start with a lower case letter.
+    - Class variables are camelcase with an `_` after them.
+    - The public/private/protected declaration in a class is indented.
+    - Simple variable access methods or "getters" always start with "get".
+    - In class definitions, put `typedef` statements first, then the constructor and destructor, followed by public methods, then protected and private methods if applicable, and then class variable definitions.
+  - Variables
+    - Variables defined as `static const` should be in all caps.
+  - Headers
+    - Define short methods in header files so that they automatically are marked as inline by the compiler.
+    - Use an include guard macro name with the style `DIR_CLASS_H_` such as `EVENT_SIMTRACKERHIT_H_`
+- Comments and Doc
+  - Use '/** ... */' to denote Doxygen comments in classes and methods.
+- XML
+  - 2 space indent
+  - Do not put a space before '/>'.
+- CMake
+  - 2 space indent
+  - Use all lower case macro names e.g.'add_library(someLib)'
+  - Avoid insertion of extra spaces like 'add_library( someLib )'
+- Python
+  - 4 space indent
+  - Try to follow the C++ code conventions when possible (???).
