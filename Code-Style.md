@@ -10,6 +10,7 @@
     - Brackets are always on the same line.
     - A bracket after a statement should have space after it.
   - Classes
+    - Classes must be _defined_ in their own `.h` headers, not in `.cxx` files.
     - Class and function names are camelcase.
     - Class methods start with a lower case letter.
     - Class variables are camelcase with an `_` after them.
@@ -23,6 +24,10 @@
     - Use an include guard macro name with the style `DIR_CLASS_H_` such as `EVENT_SIMTRACKERHIT_H_`
 - Comments and Doc
   - Use `/** ... */` to denote Doxygen comments in classes and methods.
+- Tests
+  - Tests should be defined in the `test` directory of a module, and they should have a name similar to `ldmx_my_test`.
+- Programs
+  - Files that define a `main` should not define any other classes and should be included in the modules list of executables using the `EXECUTABLES src/ldmx_sim.cxx` argument to the `module` macro.
 - XML
   - 2 space indent
   - Do not put a space before `/>`.
