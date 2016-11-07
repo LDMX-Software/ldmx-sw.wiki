@@ -9,6 +9,10 @@
   - Brackets
     - Brackets are always on the same line.
     - A bracket after a statement should have space after it.
+  - Spacing
+    - Before and after an equals sign: `int val = 1.234;`
+    - Before bracket when it shares a line with a code statement: `if (a == true) {`
+    - After a control statement: `for (int i = 0; ...)`, `if (...)`, etc.
   - Classes
     - Classes must be _defined_ in their own `.h` headers, not in `.cxx` files.
     - Class and function names are camelcase.
