@@ -8,7 +8,7 @@
     - All C++ code with only a few exceptions should be enclosed within a namespace such as `sim`, `event`, etc.
   - Brackets
     - Brackets are always on the same line.
-    - A bracket after a statement should have space after it.
+    - One space between bracket and statement on same line
   - Spacing
     - Before and after an equals sign: `int val = 1.234;`
     - Before bracket when it shares a line with a code statement: `if (a == true) {`
@@ -23,8 +23,9 @@
     - In class definitions, put `typedef` statements first, then the constructor and destructor, followed by public methods, then protected and private methods if applicable, and then class variable definitions.
   - Variables
     - Variables defined as `static const` should be in all caps.
+    - Most other variables are camelcase.
   - Headers
-    - Define short methods in header files so that they automatically are marked as inline by the compiler.
+    - Define short methods in header files.
     - Use an include guard macro name with the style `DIR_CLASS_H_` such as `EVENT_SIMTRACKERHIT_H_`
 - Comments and Doc
   - Use `/** ... */` to denote Doxygen comments in classes and methods.
@@ -41,4 +42,4 @@
   - Avoid insertion of extra spaces like 'add_library( someLib )'
 - Python
   - 4 space indent
-  - Try to follow the C++ code conventions when possible (???).
+  - Try to follow the C++ code conventions when possible (???)
