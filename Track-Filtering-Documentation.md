@@ -1,4 +1,4 @@
-The TrackFilterPlugin implements a sub-framework for saving tracks using a flexible system of filters and filter chains.
+The TrackFilterPlugin is a sim plugin within the `ldmx-sim` application which implements a sub-framework for saving tracks using a flexible system of filters and filter chains.
 
 The following criteria can be applied as filters for track saving:
 
