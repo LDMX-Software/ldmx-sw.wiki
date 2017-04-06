@@ -18,7 +18,7 @@ The following criteria can be applied as filters for track saving:
 
 - Saving of all tracks
 
-Aside from the KE threshold and the "save all" filters, each filters may be composed of one or more item, such as one or more PDG codes, multiple physics processes, etc.  In general, only one of these items needs to match for the filter to return true.
+Aside from the KE threshold and the "save all" filters, each filter may be composed of one or more items, such as multiple PDG codes.  In general, only one of these items needs to match for the filter to return true.
 
 Filters are combined together into filter chains.  All filters in a chain must pass for the processed track to be flagged for saving by the plugin.
 
@@ -59,7 +59,7 @@ The plugin is activated as follows from a Geant4 run macro:
 /ldmx/plugins/load TrackFilterPlugin
 ```
 
-Here are a few examples...
+Here are a few examples of creating filter chains...
 
 Save all tracks in the event:
 
@@ -94,4 +94,16 @@ Save all tracks originating in the calorimeters:
 /ldmx/plugins/TrackFilterPlugin/create CalFilter
 ```
 
-By default, tracks are saved outside the calorimeter region, so typically this plugin would be used to save extra information about tracks in the ECal or HCal.
+You can list active filter chains using this command:
+
+```
+/ldmx/plugins/TrackFilterPlugin/print
+```
+
+You can also print out information for a single filter chain by name:
+
+```
+/ldmx/plugins/TrackFilterPlugin/print MyFilter
+```
+
+By default, tracks are saved outside the calorimeter region, so typically this plugin would be used to save extra information about tracks originating in the ECal or HCal.
