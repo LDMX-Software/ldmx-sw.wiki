@@ -15,8 +15,21 @@ where `myexample.mac` contains:
 /ldmx/persistency/root/file test-input.root
 /run/beamOn 100
 ```
+"Primary generators" generate the primary (e.g. input) particles for an event.  There are a number of primary generators include the default `G4ParticleGun`, which is used in the example above.  Other available primary generators described below in `ldmx-sim` are LHE, ROOT, and a custom multi-particle gun.
 
-## General settings
+## Common settings
+
+These settings are common to all the different primary generators.
+
+### Beamspot
+
+These settings control the smearing of the beamspot size for incoming particles.  Available commands are:
+```
+/ldmx/generators/beamspot/enable
+/ldmx/generators/beamspot/sizeX 20.0
+/ldmx/generators/beamspot/sizeY 10.0
+```
+The first enables beamspot smearing.  The latter two set the beam X and Y width.  It is uniformly distributed.  The units are mm.  
 
 ## Particle Gun
 
