@@ -38,6 +38,11 @@ Particle gun comes default in GEANT.  It's for single particle generation.  Docu
 
 ## LHE input
 
+LHE files can be read in as input, for example in the case of signal simulation.  The macro command to use the LHE as input and give the input filename is:
+```
+/ldmx/generators/lhe/open PATH/TO/FILENAME
+```
+
 ## ROOT input
 
 ## Multiparticle gun
