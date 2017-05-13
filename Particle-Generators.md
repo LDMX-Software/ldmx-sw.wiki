@@ -2,10 +2,11 @@
 ***
 1. Common Settings
 - Beamspot
+- Pileup (under construction)
 2. Particle Gun
 3. LHE input
 4. ROOT input
-5. Multiparticle Gun
+5. Multiparticle Gun (under construction)
 ***
 
 This page documents the various ways one can generate particles in ldmx-sw.  Particle generation and simulation is done via GEANT4 and the executable is `ldmx-sim`.  Job steering can be controlled through macros.  An example job would be:
@@ -37,7 +38,9 @@ These settings control the smearing of the beamspot size for incoming particles.
 /ldmx/generators/beamspot/sizeX 20.0
 /ldmx/generators/beamspot/sizeY 10.0
 ```
-The first enables beamspot smearing.  The latter two set the beam X and Y width.  It is uniformly distributed.  The units are mm.  
+The first enables beamspot smearing.  The latter two set the beam X and Y width.  It is uniformly distributed.  The units are mm. 
+
+### Pileup 
 
 ## Particle Gun
 
