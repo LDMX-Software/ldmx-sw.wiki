@@ -33,6 +33,9 @@ The first enables beamspot smearing.  The latter two set the beam X and Y width.
 
 ## Particle Gun
 
+Particle gun comes default in GEANT.  It's for single particle generation.  Documentation can be found here:
+[http://geant4.cern.ch/UserDocumentation/UsersGuides/ForApplicationDeveloper/html/AllResources/Control/UIcommands/_gun_.html](http://geant4.cern.ch/UserDocumentation/UsersGuides/ForApplicationDeveloper/html/AllResources/Control/UIcommands/_gun_.html)
+
 ## LHE input
 
 ## ROOT input
