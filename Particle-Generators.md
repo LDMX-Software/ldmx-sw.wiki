@@ -42,6 +42,31 @@ The first enables beamspot smearing.  The latter two set the beam X and Y width.
 
 ### Pileup 
 
+Pileup is generated using the multi-particle generator.  See more documentation in the section dedicated to it.  Specifically for pileup, use the commands:
+```
+/ldmx/generators/mpgun/enable
+/ldmx/generators/mpgun/nInteractions 1
+/ldmx/generators/mpgun/enablePoisson
+```
+
+The first command enables the mpgun.  The second commands inputs the number of pileup vertices.  
+The third command indicates whether you want to Poisson distribution the number of interactions defined in the second command.  
+This functionality can be used with other particle generators, for example, the LHE inputs.  This is such that one can add pileup to signal simulation.  But it is *important* to call the command for LHE inputs *before* calling the mpgun in order to get the right amount of Poisson distributed interaction (incoming electrons). For example:
+```
+/ldmx/generators/lhe/open SLAC.4GeV.W.mchi.0.1.map.0.3.alpha0.1.fermionDM_unweighted_events.lhe
+
+/ldmx/generators/beamspot/enable
+/ldmx/generators/beamspot/sizeX 20.0
+/ldmx/generators/beamspot/sizeY 10.0
+
+/ldmx/generators/mpgun/enable
+/ldmx/generators/mpgun/enablePoisson
+/ldmx/generators/mpgun/nInteractions 1
+/ldmx/generators/mpgun/pdgID 11
+/ldmx/generators/mpgun/vertex 0 0 -10 mm
+/ldmx/generators/mpgun/momentum 0 0 4 GeV
+```
+
 ## Particle Gun
 
 Particle gun comes default in GEANT.  It's for single particle generation.  Documentation can be found here:
@@ -63,4 +88,14 @@ ROOT input takes an existing `ldmx-sim` output file and uses it as input.  The t
 ```
 The first command sets the path to the file being used as input.  This sets the input to the generation as the input particle from the original file.  The second command `useSeed` indicates that you want to generate the same event exactly.  
 
-## Multiparticle gun
+## Multi-particle gun
+
+The multi-particle gun shoots multiple versions of the same particle with possibility to shoot a Poisson-distributed number of those particles per event.  Configuration is as follows:
+```
+/ldmx/generators/mpgun/enable
+/ldmx/generators/mpgun/enablePoisson
+/ldmx/generators/mpgun/nInteractions 1
+/ldmx/generators/mpgun/pdgID 11
+/ldmx/generators/mpgun/vertex 0 0 -10 mm
+/ldmx/generators/mpgun/momentum 0 0 4 GeV
+```
