@@ -38,7 +38,7 @@ These settings control the smearing of the beamspot size for incoming particles.
 /ldmx/generators/beamspot/sizeX 20.0
 /ldmx/generators/beamspot/sizeY 10.0
 ```
-The first enables beamspot smearing.  The latter two set the beam X and Y width.  It is uniformly distributed.  The units are mm. 
+The first enables beamspot smearing.  The latter two set the beam X and Y width.  It is uniformly distributed.  The units are mm.  It is the full size of the beam spot (not half)
 
 ### Pileup 
 
