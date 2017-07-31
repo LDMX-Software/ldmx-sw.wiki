@@ -19,6 +19,20 @@ Recon config
 xxx
 ````
 
+### 2017 July 30 [ldmx-sw, v3 Iss323, sim+recon]
+1M PN events, all PN tracks saved, for gap testing. Gaps of 0, 1, 3, 5mm.  
+Commit:  Iss323 branch  
+Locations:  
+`/nfs/slac/g/ldmx/data/mc/4pt0_gev_e_ecal_pn_v3_allPNtracks`  
+Filters: Brem and PN  
+Tracks saved: All PN  
+N events: 1M for each gap size  
+  
+Sim/Recon config
+````
+See below "2017 July 22, v2 Ecal PN"
+````
+
 ### 2017 July 22, v3 validation [ldmx-sw, v3-dev, sim+recon]
 < short description here>  
 Commit:  xxx  
