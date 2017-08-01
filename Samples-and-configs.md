@@ -19,6 +19,24 @@ Recon config
 xxx
 ````
 
+### 2017 August 1 [ldmx-sw, Iss323, signal]
+v3 signal samples with magnet and scoring planes  
+Commit:  Iss323  
+Locations:  
+`/nfs/slac/g/ldmx/data/mc/v3-magnet/4pt0_gev_v3_magnet_signal_mc/sim/`  
+Filters: xxx  
+Tracks saved: xxx  
+N events: xxx  
+  
+Sim config
+````
+xxx
+````
+Recon config
+````
+xxx
+````
+
 ### 2017 July 30 [ldmx-sw, v3 Iss323, sim+recon]
 1M PN events, all PN tracks saved, for gap testing. Gaps of 0, 1, 3, 5mm.  
 Commit:  Iss323 branch  
