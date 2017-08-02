@@ -52,7 +52,7 @@ See below "2017 July 22, v2 Ecal PN"
 ````
 
 ### 2017 July 22, v3 validation [ldmx-sw, v3-dev, sim+recon]
-< short description here>  
+v3 Ecal PN validation sample with scoring planes  
 Commit:  xxx  
 Locations:  
 `/nfs/slac/g/ldmx/data/mc/validation/4pt0_gev_e_ecal_pn_v3_validation/{sim,recon}`  
