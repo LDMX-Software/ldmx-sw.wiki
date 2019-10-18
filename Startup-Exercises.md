@@ -23,7 +23,7 @@ For the purposes of the rest of these exercises, you should have a single file o
 
 ### General Description of Processing in `ldmx-app`
 
-`ldmx-app` iterates through all of the events stored in a file. Each of these events has an _event bus_ that contains all of the objects that store data about the event. A good introductory way to think of this analysis is implied by the use of the phrase "event bus". Each file contains a line of buses and each bus stops at each processor in the sequence. Each processor can go onto the bus making additions or just getting information before the bus proceeds to the next processor in the sequence. A processor that is allowed to add objects to the bus are called _producers_ while a processor that is not allowed to add objects is called an _analyzer_.
+`ldmx-app` iterates through all of the events stored in a file. Each of these events has an _event bus_ that contains all of the objects that store data about the event. A good introductory way to think of this analysis is implied by the use of the phrase "event bus". Each file contains a line of buses and each bus stops at each processor in the sequence. Each processor can go onto the bus making additions or just getting information before the bus proceeds to the next processor in the sequence. A processor that is allowed to add objects to the bus are called _producers_ while a processor that is not allowed to add objects is called an _analyzer_. The event bus can contain singular objects or `TClonesArray`s of objects. These `TClonesArray`s are called _collections_, and actually most objects on the event bus are collections. 
 
 ### Exercise
 
@@ -72,3 +72,10 @@ Now we are ready to track the path of the primary electron in the event.
 4. Write an analyzer to make a histogram of the real path length of the primary electron (_not_ the straight line distance between the starting and ending points). You could make this histogram inside of your producer, but you should make a separate analyzer to double check that the object you added to the event bus can be accessed by other processors.
 
 ## 5. Draw your new event object in `ldmx-eve`
+
+You now have a file containing the path of the primary electron for each event. This is a very visual object and it would be nice to be able to see what the path of the primary electron looks like. `ldmx-eve` is the event display tool inside of `ldmx-sw`, and you can add your object to the list of objects that are drawn so that you can see what your path looks like.
+
+0. Look through the `EventDisplay` module to gain some familiarity with how it is structured. You will be editing the `EventDisplay` and `EventObjects` classes.
+1. The `EventDisplay` class is the object that constructs the display and gets the objects from the event bus. Look through its header and source file and copy the structure of `hcalDigiHits` or some other event object (there are several). There are many places that need to be edited in both the header and source files.
+2. The `EventObjects` class is the object that draws the objects found in the event bus. This is where you would add in a drawing method. Again, follow the examples already there to see what you need to do. A good starting point would be trying to get your new draw method to simply print some information about the primary electron path to the screen before you worry about drawing something in the display.
+3. Make sure to cleanup any hanging pointers that you have created.
