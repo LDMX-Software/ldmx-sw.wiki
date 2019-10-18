@@ -21,6 +21,12 @@ For the purposes of the rest of these exercises, you should have a single file o
 
 ## 2. Analyze a sample using `ldmx-app`
 
+### General Description of Processing in `ldmx-app`
+
+`ldmx-app` iterates through all of the events stored in a file. Each of these events has an _event bus_ that contains all of the objects that store data about the event. A good introductory way to think of this analysis is implied by the use of the phrase "event bus". Each file contains a line of buses and each bus stops at each processor in the sequence. Each processor can go onto the bus making additions or just getting information before the bus proceeds to the next processor in the sequence. A processor that is allowed to add objects to the bus are called _producers_ while a processor that is not allowed to add objects is called an _analyzer_.
+
+### Exercise
+
 Write your own `Analyzer` that makes some sort of histogram. The default example is the `DummyAnalyzer` in the `Framework` module. You can also generate an analyzer template using the `NewProcessor.py` script in the `utils` directory of the `ldmx-sw-scripts` [repository](https://github.com/LDMX-Software/ldmx-sw-scripts). A more specific exercise is given below.
 
 ### Goal: Fill a Histogram with the Transverse Momenta of All Particles
