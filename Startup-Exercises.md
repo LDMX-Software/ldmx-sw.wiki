@@ -32,6 +32,18 @@ Write your own `Analyzer` that makes some sort of histogram. The default example
 
 ## 3. Construct a Producer using a pre-defined event object
 
+All of the event objects that can be added to the event bus are in the `Event` module. You've probably already used a few of them while practicing making an analyzer in the previous exercise. Now, you will add your own version of one of these classes to the event bus. Most of the event objects are highly specialized, but a simpler one to use to practice is `HcalVetoResult`.
+
+### Goal: Write your own HCal Veto
+
+0. There is already an implementation of an HCal Veto: `EventProc::HcalVetoProcessor`. Look at it to gain some inspiration.
+1. Look through the header and source files for `HcalVetoResult` to make sure you understand the aspects of this class.
+2. Generate a new producer template using `NewProcessor.py` and make sure that it can be added to the processing sequence by having it print the number of `HcalHits` in each event.
+3. Design your veto. Look at the `DummyProducer` and `HcalVetoProcessor` to find out different ways to add your object to the event bus.
+4. Make sure your new object is being stored in the output file by opening it in `root`.
+#### Bonus:
+5. There is a way to tell `ldmx-app` to skip an event (i.e. not save it in the output file) from within a processor. Can you make your veto actually skip events that would have failed to pass it? Hint: You have to put new code in both your producer's source file *and* your python configuration file.
+
 ## 4. Construct a Producer and your own event object
 
 ## 5. Draw your new event object in `ldmx-eve`
