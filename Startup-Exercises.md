@@ -8,6 +8,8 @@ Follow the instructions on the [main README](https://github.com/LDMX-Software/ld
 
 Make sure the installation was built and linked correctly by running `ldmx-app` without any arguments. This should return a help message describing how to use it.
 
+To  use the the SLAC installation, please see [these instructions](https://github.com/LDMX-Software/ldmx-sw/wiki/Getting-Started-with-SLAC-Computing).
+
 ## 1. Generate Events with `ldmx-sim`
 
 This is another test on your installation, but it gives you more freedom to explore `ldmx-sw`.
