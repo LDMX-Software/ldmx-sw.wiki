@@ -29,6 +29,10 @@
 
 `git clone git@github.com:LDMX-Software/ldmx-sw.git`
 
+or
+ 
+`git clone https://github.com/LDMX-Software/ldmx-sw.git`
+
 2. Copy over the ldmx-sw setup script to your directory.
 
 `cp /nfs/slac/g/ldmx/software/setup.sh <your-directory-goes-here>`
