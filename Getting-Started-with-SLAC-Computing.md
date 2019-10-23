@@ -33,7 +33,17 @@
 
 `cp /nfs/slac/g/ldmx/software/setup.sh <your-directory-goes-here>`
 
-3. Edit the setup script so that it "points" to the source code you are editing. In the `ldmx-sw` section near the bottom, you will need to change `$SOFTWARE_HOME` to the directory where you want your new install to go. You MUST make this change; otherwise, when you are installing your changes to test them, the shared installation will be lost.
+3. Edit the setup script so that it "points" to the source code you are editing. In the `ldmx-sw` section near the bottom, you will need to change `$SOFTWARE_HOME` to the directory where you want your new install to go. You MUST make this change; otherwise, when you are installing your changes to test them, the shared installation will be lost. For example,
+```
+###############
+#   ldmx-sw   #
+###############
+LDMX_DEV_HOME=/nfs/slac/g/ldmx/users/YOURUSERNAME
+export LDMXSW_DIR=$LDMX_DEV_HOME/ldmx-sw/install_gcc6.3.1
+export PATH=$LDMXSW_DIR/bin:$PATH
+export LD_LIBRARY_PATH=$LDMXSW_DIR/lib:$LD_LIBRARY_PATH
+export PYTHONPATH=$LDMXSW_DIR/lib/python:$LD_LIBRARY_PATH
+```
 
 4. Source your copy of the ldmx-sw setup script
 
@@ -41,7 +51,7 @@
 
 `cmake -DGeant4_DIR=$G4DIR -DROOT_DIR=$ROOTDIR -DXercesC_DIR=$XercesC_DIR -DCMAKE_INSTALL_PREFIX=$LDMX_INSTALL_PREFIX <path-to-source-code>`
 
-The variables (the words prefixed by `$`) need to be defined in the setup script; otherwise, you will need to put them in manually. It is recommended to alias this command so that it doesn't need to be typed every time. In your `~/.bash_profile`:
+The variables (the words prefixed by `$`) need to be defined in the setup script; otherwise, you will need to put them in manually. If your setup script was copied from the main one (as in step 2), then you should be fine. It is recommended to alias this command so that it doesn't need to be typed every time. In your `~/.bash_profile`:
 
 `alias ldmx-cmake='cmake -DGeant4_DIR=$G4DIR -DROOT_DIR=$ROOTDIR -DXercesC_DIR=$XercesC_DIR -DCMAKE_INSTALL_PREFIX=$LDMX_INSTALL_PREFIX <path-to-source-code>'`
 
@@ -49,4 +59,4 @@ The variables (the words prefixed by `$`) need to be defined in the setup script
 
 `make install -j4`
 
-7. If the build/install steps exit cleanly, your developments are installed at `$LDMX_INSTALL_PREFIX` and you can run them using the programs in that directory.
+7. If the build/install steps exit cleanly, your developments are installed at `$LDMXSW_DIR` and you can run them using the programs in that directory.
