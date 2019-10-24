@@ -55,7 +55,7 @@ export PYTHONPATH=$LDMXSW_DIR/lib/python:$LD_LIBRARY_PATH
 
 `cmake -DGeant4_DIR=$G4DIR -DROOT_DIR=$ROOTDIR -DXercesC_DIR=$XercesC_DIR -DCMAKE_INSTALL_PREFIX=<path-to-install> <path-to-source-code>`
 
-If your build directory is inside of the `ldmx-sw` directory (where the source code is), it is easier to us `<path-to-install>=../install` and `<path-to-source-code>=../`. This also means `cmake` will throw errors if you try to run this command outside of your build directory `<something>/ldmx-sw/build`.
+If your build directory is inside of the `ldmx-sw` directory (where the source code is), it is easier to use `<path-to-install>=../install` and `<path-to-source-code>=../`. This also means `cmake` will throw errors if you try to run this command outside of your build directory `<something>/ldmx-sw/build`.
 
 The variables (the words prefixed by `$`) need to be defined in the setup script; otherwise, you will need to put them in manually. If your setup script was copied from the main one (as in step 2), then you should be fine. It is recommended to alias this command so that it doesn't need to be typed every time. In your `~/.bash_profile`:
 
