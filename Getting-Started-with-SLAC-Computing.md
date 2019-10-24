@@ -43,7 +43,7 @@ or
 #   ldmx-sw   #
 ###############
 LDMX_DEV_HOME=/nfs/slac/g/ldmx/users/YOURUSERNAME
-export LDMXSW_DIR=$LDMX_DEV_HOME/ldmx-sw/install_gcc6.3.1
+export LDMXSW_DIR=$LDMX_DEV_HOME/ldmx-sw/install
 export PATH=$LDMXSW_DIR/bin:$PATH
 export LD_LIBRARY_PATH=$LDMXSW_DIR/lib:$LD_LIBRARY_PATH
 export PYTHONPATH=$LDMXSW_DIR/lib/python:$LD_LIBRARY_PATH
