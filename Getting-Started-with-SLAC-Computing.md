@@ -57,7 +57,7 @@ export PYTHONPATH=$LDMXSW_DIR/lib/python:$LD_LIBRARY_PATH
 
 The variables (the words prefixed by `$`) need to be defined in the setup script; otherwise, you will need to put them in manually. If your setup script was copied from the main one (as in step 2), then you should be fine. It is recommended to alias this command so that it doesn't need to be typed every time. In your `~/.bash_profile`:
 
-`alias ldmx-cmake='cmake -DGeant4_DIR=$G4DIR -DROOT_DIR=$ROOTDIR -DXercesC_DIR=$XercesC_DIR -DCMAKE_INSTALL_PREFIX=$LDMXSW_DIR ../'`
+`alias ldmx-cmake='cmake -DGeant4_DIR=$G4DIR -DROOT_DIR=$ROOTDIR -DXercesC_DIR=$XercesC_DIR -DCMAKE_INSTALL_PREFIX=$LDMXSW_DIR $LDMXSW_DIR/../.'`
 
 6. If the configuration step exits cleanly, then you can build and install your developments. (You must be in the `build` folder when you run this).
 
