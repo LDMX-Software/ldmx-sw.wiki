@@ -42,7 +42,7 @@ or
 ###############
 #   ldmx-sw   #
 ###############
-LDMX_DEV_HOME=/nfs/slac/g/ldmx/users/YOURUSERNAME
+export LDMX_DEV_HOME=/nfs/slac/g/ldmx/users/YOURUSERNAME
 export LDMXSW_DIR=$LDMX_DEV_HOME/ldmx-sw/install
 export PATH=$LDMXSW_DIR/bin:$PATH
 export LD_LIBRARY_PATH=$LDMXSW_DIR/lib:$LD_LIBRARY_PATH
@@ -51,9 +51,9 @@ export PYTHONPATH=$LDMXSW_DIR/lib/python:$LD_LIBRARY_PATH
 
 4. Source your copy of the ldmx-sw setup script
 
-5. In your build directory (Usually `<something>/ldmx-sw/build`), you must configure the build with
+5. In your build directory (you should create `$LDMX_DEV_HOME/ldmx-sw/build`), you must configure the build with
 
-`cmake -DGeant4_DIR=$G4DIR -DROOT_DIR=$ROOTDIR -DXercesC_DIR=$XercesC_DIR -DCMAKE_INSTALL_PREFIX=$LDMXSW_DIR <path-to-source-code>`
+`cmake -DGeant4_DIR=$G4DIR -DROOT_DIR=$ROOTDIR -DXercesC_DIR=$XercesC_DIR -DCMAKE_INSTALL_PREFIX=$LDMXSW_DIR $LDMXSW_DIR/../.`
 
 The variables (the words prefixed by `$`) need to be defined in the setup script; otherwise, you will need to put them in manually. If your setup script was copied from the main one (as in step 2), then you should be fine. It is recommended to alias this command so that it doesn't need to be typed every time. In your `~/.bash_profile`:
 
