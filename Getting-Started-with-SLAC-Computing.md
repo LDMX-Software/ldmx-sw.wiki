@@ -1,7 +1,7 @@
 ### Pre-Requisites:
 1. Have a SLAC Computing Account.
 2. Able to `ssh` to SLAC machines from your local machine
---> rhel6-64[a..q].slac.stanford.edu  (Red Hat 6)
+  --> rhel6-64[a..q].slac.stanford.edu  (Red Hat 6)
 3. Given write access to the ldmx group directory at `/nfs/slac/g/ldmx`
    - This access can usually be given by Omar Moreno or Tim Nelson
 
