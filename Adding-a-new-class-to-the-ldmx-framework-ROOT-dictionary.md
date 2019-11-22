@@ -10,3 +10,5 @@ This is necessary if you want to add your own class to the event bus through a p
 8. Recompile the whole framework (cmake and make).
 
 Note: ROOT has a weird way of keeping track of class "versions" so if you change your class, you may need to increment the number in the ClassDef command by one in order to force ROOT to recognize the newer "version" of your class. You can reset this incrementation by deleting the ldmx install and build and recompiling from scratch.
+
+Bonus Note: If you are going to be using the class object outside of a `TClonesArray`, then you will need to define the `Copy(TObject &obj)` method. This method is how `ldmx-app` adds objects to the event bus, so without it, your object will not be put into the event bus.
