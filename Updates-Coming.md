@@ -1,0 +1,1 @@
+We are transitioning from a `TClonesArray` implementation to an STL container implementation soon. This will mean that the steps above will be slightly changed. (Issue #614).
