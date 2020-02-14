@@ -1,32 +1,27 @@
-# ldmx-sw
-
-The *ldmx-sw* github repository contains a C++ software framework for the proposed [Light Dark Matter Experiment (LDMX)](https://confluence.slac.stanford.edu/display/MME/Light+Dark+Matter+Experiment) based at [SLAC](https://slac.stanford.edu).
-
-The `ldmx-sim` simulation application can read a [GDML](http://gdml.web.cern.ch/GDML/) detector description and write out [ROOT](https://root.cern.ch) files containing the simulated hits and particles.  The output file can be loaded into the ROOT environment for analysis.
-
-There is also an `ldmx-app` program that can run analysis jobs using Python for the configuration file.
-
-## Prerequisites
+# Prerequisites
 
 You will need the following build tools available in your environment before beginning the installation.
 
 ### Linux
 
-The software has been built and tested on CentOS7 and RHEL6.  Using an older Linux releases such as RHEL6 or SLC6 will require you to install and use a more up to date compiler (gcc 6.3 is preferable) than the default system one.
+The software has been built and tested on CentOS7 and RHEL6.  Using an older Linux releases such as RHEL6 or SLC6 will require you to install and use a more up to date compiler than the default system one. Mac iOS users have been able to compile ldmx-sw as well.
 
 ### CMake
 
-You should have at least CMake 3.0 installed on your machine, and preferably a current version from the [CMake website](https://cmake.org).  As of this writing, the current CMake version is the 3.6.2 release.  The installation will not work with any 2.x version of cmake, which is too old.
+You should have at least CMake 3.0 installed on your machine, and preferably a current version from the [CMake website](https://cmake.org).  As of this writing, the current CMake version is the 3.6.2 release.  The installation will not work with any 2.x version of cmake, which is too old. On Ubuntu, the version of cmake in the repositories is new enough:
+```
+sudo apt install cmake && sudo apt upgrade
+```
 
 ### GCC
 
-You will need a version of GCC that supports the C++-14 standard.  
+You will need a version of GCC that supports the C++-17 standard. GCC version 7.0 is the first version that supports this standard, but a lot of ldmx-sw has been developed using GCC 8.2.
 
 ## External Packages
 
 You will first need to install or have available at your site a number of external dependencies before building the actual framework.
 
-## Xerces
+### Xerces
 
 The [Xerces C++](http://xerces.apache.org/xerces-c/download.cgi) framework is required for GDML support in Geant4 so it must be installed first.
 
@@ -37,14 +32,16 @@ wget http://apache.mirrors.hoobly.com//xerces/c/3/sources/xerces-c-3.2.2.tar.gz
 tar -zxvf xerces-c-3.2.0.tar.gz
 cd xerces-c-3.2.0
 mkdir install
-./configure --prefix=$PWD/install
+cmake -DCMAKE_INSTALL_PREFIX=$PWD/install
 make install
+cd install
 export XercesC_DIR=$PWD
 ```
+Note that the `install` directory can technically be anywhere you wish. If you want to install xerces-c to `/usr/local/` and you have sudo access, you can.
 
 The *XercesC_DIR* environment variable is optional and for convenience.  Where you see these types of variables in these instructions, you may also substitute the actual full path to your local installation of that dependency.
 
-## Geant4
+### Geant4
 
 You need to have a local Geant4 installation available with GDML enabled.  You can check for this by looking for the header files in the Geant4 include dir, e.g. by doing `ls G4GDML*.hh` from that directory.  If no files are found, then it is not enabled in your installation.
 
@@ -52,13 +49,13 @@ LDMX uses a custom version of Geant4 10.02.p03 that includes modifications to th
 
 ``` bash
 git clone https://github.com/LDMXAnalysis/geant4.git 
-git checkout tags/LDMX.10.2.3_v0.2 -b LDMX.10.2.3_v0.2
+cd geant4
+git checkout tags/LDMX.10.2.3_v0.3 -b LDMX.10.2.3_v0.3
 ```
 
 Geant4 is then built by issuing the following commands:
 
 ``` bash
-cd geant4.10.02.p03
 mkdir build; cd build
 cmake -DGEANT4_USE_GDML=ON -DGEANT4_INSTALL_DATA=ON -DXERCESC_ROOT_DIR=$XercesC_DIR \
     -DGEANT4_USE_OPENGL_X11=ON -DCMAKE_INSTALL_PREFIX=../install ..
@@ -72,35 +69,36 @@ If you get errors about Xerces not being found, then check that the path you pro
 Installing on Ubuntu laptops (us: Linux Mint) can require a couple of dependencies to fix the errors: EXPAT error, Could not find X11, Could not find X11 headers, Could not find OpenGL. Add `-DGEANT4_USE_SYSTEM_EXPAT=OFF' to the CMake argument, before the last `..', and install these dependencies before the CMake step:
 
 ``` bash
-sudo apt-get install libx11-dev libxmu-dev libgl1-mesa-dev
+sudo apt install libx11-dev libxmu-dev libgl1-mesa-dev
 ```
 
-## ROOT
+After it is installed, you can source `geant4.sh` in the `bin` directory. This script defines the environment variable `G4DIR` which points to the installation.
+
+### ROOT
 
 LDMX is standardizing on ROOT 6, and no support for ROOT 5 is planned.
 
 ROOT has many installation options and optional dependencies, and the [building ROOT documentation](https://root.cern.ch/building-root) covers this in full detail.
 
-Some prerequisites under Ubuntu (if not sufficient, see Prerequesites page on ROOT website):
+Some prerequisites under Ubuntu (if not sufficient, see Prerequisites page on ROOT website):
 ```bash
-sudo apt-get install libxpm-dev libxft-dev libxext-dev libgl-dev libglu-dev
+sudo apt install libxpm-dev libxft-dev libxext-dev libgl-dev libglu-dev libgsl-dev libpython2.7-dev
 ```
 
 These commands should install a current version of ROOT locally:
 
 ``` bash
-wget https://root.cern.ch/download/root_v6.06.08.source.tar.gz
-tar -zxvf root_v6.06.08.source.tar.gz
-mkdir root-6.06.08-build
-cd root-6.06.08-build
-cmake -Dgdml=ON ../root-6.06.08
-make 
-export ROOTDIR=$PWD
+wget https://root.cern.ch/download/root_v6.16.00.source.tar.gz
+tar -zxvf root_v6.16.00.source.tar.gz
+mkdir root-6.16.00-build
+cd root-6.16.00-build
+cmake -DCMAKE_INSTALL_PREFIX=../root-6.16.00-install -Dgdml=ON -Dcxx17=ON ../root-6.06.08
+make install
 ```
 
-Depending on what extra tools you want to use in ROOT, you should supply your own extra CMake arguments to enable them.
+Depending on what extra tools you want to use in ROOT, you should supply your own extra CMake arguments to enable them. When you source `thisroot.sh`, it defines the bash environment variable `ROOTSYS` to be the locations of the install.
 
-## Building ldmx-sw
+# Building ldmx-sw
 
 Now that Geant4 is installed with GDML support along with ROOT, you should be able to compile the LDMX software framework.
 
