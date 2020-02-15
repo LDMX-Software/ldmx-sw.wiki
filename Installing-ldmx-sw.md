@@ -130,90 +130,12 @@ Assuming your source and installation directories are the same, you can source t
 ``` bash
 source <path-to-install>/ldmx-sw-install/bin/ldmx-setup-env.sh
 ```
-Once you have executed the above command in your shell, you should be able to execute programs like `ldmx-app` without any additional setup. Now that you have an installation of ldmx-sw, you can move on to [WIKIPAGEABOUTPYTHONCONFIGS]().
-
----
-
-## Running the LDMX Simulation Application
-
-There is currently one main binary program created by the framework which is the LDMX Simulation Application.
-
-It can be run from the command line in interactive mode using the `ldmx-sim` command or in batch mode by supplying a macro like `ldmx-sim run.mac`.
-
-A sample macro might include the following to generate events using the particle gun:
-
-```
-/persistency/gdml/read detector.gdml
-/run/initialize
-/gun/particle e-
-/gun/energy 4 GeV
-/gun/position -27.926 5 -700 mm
-/gun/direction 0.3138 0 3.9877 GeV
-/run/beamOn 1000
-```
-
-LHE input events in XML format can also be used for event generation:
-
-```
-/persistency/gdml/read detector.gdml
-/run/initialize
-/ldmx/generators/lhe/open ./events.lhe
-/run/beamOn 1000
-```
-
-The detector file is located in the *Detectors* module data directory and the easiest way to access this is by setting some sym links in your current directory using `ln -s ldmx-sw/Detectors/data/ldmx-det-full-v0/*.gdml .`, and then the program should be able to find all the detector files.
-
-## Running the LDMX Analysis Application
-
-The `ldmx-app` command will run an analysis job using an input configuration file.
-
-Sample configuration files can be found in `Configuration/python` in the git repository.
-
-## Contributing
-
-To contribute code to the project, you will need to create an account on [github](https://github.com/) if you don't have one already, and then request to be added to the [LDMXAnalysis](https://github.com/orgs/LDMXAnalysis/) organization.
-
-When adding new code, you should do this on a branch created by a command like `git checkout -b johndoe-dev` in order to make sure you don't apply changes directly to the master (replace "johndoe" with your user name).  We typically create branches based on issue names in the github bug tracker, so "Issue 1234" turns into the branch name `iss1234`.
-
-Then you would `git add` and `git commit` your changes to this branch.
-
-You can then merge in these changes to the local master by doing `git checkout master` and then `git merge johndoe-dev` which will apply your branch updates.
-
-If you don't already have SSH keys configured, you can set this up as follows:
-
-1. [Generate a new SSH key pair](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/).
-2. Add the new SSH key to your github account under settings in the [SSH and GPG keys](https://github.com/settings/keys) tab.
-3. Add the key to your SSH config file.
-
-My *~/.ssh/config* file looks like this:
-
-```
-Host github.com
-  Hostname github.com
-  User git
-  IdentityFile ~/.ssh/id_rsa_github
-  PreferredAuthentications publickey
-```
-
-Now you can push changes to the master using the command `git push git@github.com:LDMXAnalysis/ldmx-sw.git` without needing to type your user name or password. 
-
-## Pull Requests
-
-We prefer that any major code contributions are submitted via [pull requests](https://help.github.com/articles/creating-a-pull-request/) so that they can be reviewed before changes are merged into the master.
-
-Before you start, an [issue should be added to the ldmx-sw issue tracker](https://github.com/LDMXAnalysis/ldmx-sw/issues/new).
-
-Then you should make a local branch from the master using a command like `git checkout -b iss1234` where _1234_ is the issue number from the issue tracker.
-
-Once you have committed your local changes to this branch using the `git add` and `git commit` commands, then push your branch to github using a command like `git push -u origin iss1234`.
-
-Finally, [submit a pull request](https://github.com/LDMXAnalysis/ldmx-sw/compare) to integrate your changes by selecting your branch in the _compare_ dropdown box and clicking the green buttons to make the PR.  This should be reviewed shortly and merged or changes may be requested before the code can be integrated into the master.
+Once you have executed the above command in your shell, you should be able to execute programs like `ldmx-app` without any additional setup. Now that you have an installation of ldmx-sw, you can move on to some [Startup Excercises](https://github.com/LDMX-Software/ldmx-sw/wiki/Startup-Exercises) (practice makes perfect!).
 
 ## Help
 
 Comments, suggestions or cries for help can be sent to [Omar Moreno](mailto:omoreno@slac.stanford.edu) or posted in the [#simulation channel](https://ldmxsoftware.slack.com/messages/simulation/) of the [LDMX Software Slack](https://ldmxsoftware.slack.com/).  
 
-If you plan on starting a major (sub)project within the repository like adding a new code module, you should give advance notice and explain your plains beforehand.  :)
 
 ## References
 
