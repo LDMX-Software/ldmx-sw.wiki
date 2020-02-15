@@ -107,16 +107,17 @@ These commands should install the software locally:
 ``` bash
 git clone https://github.com/LDMXAnalysis/ldmx-sw.git
 cd ldmx-sw
-mkdir build; cd build
-cmake -DGeant4_DIR=$G4DIR -DROOT_DIR=$ROOTDIR -DXercesC_DIR=$XercesC_DIR -DCMAKE_INSTALL_PREFIX=../ldmx-sw-install ..
+mkdir build; cd build;
+source <path-to-root-install>/bin/thisroot.sh
+source <path-to-geant4-install>/bin/geant4.sh
+export XercesC_DIR="<path-to-xerces-c-install>"
+export PYTHONHOME="<path-to-python2.7-install>"
+source ${PYTHONHOME}/etc/profile.d/init.sh
+cmake -DXercesC_DIR=$XercesC_DIR -DPYTHON_EXECUTABLE=`which python` -DPYTHON_INCLUDE_DIR=${PYTHONHOME}/include/python2.7 -DPYTHON_LIBRARY=${PYTHONHOME}/lib/libpython2.7.so -DCMAKE_INSTALL_PREFIX=../ldmx-sw-install ..
 make install
 ```
 
-If you need to compile with a custom Python environment, e.g. not the system installation, then the following additional definitions should be added to the above `cmake` command.
-
-``` bash
--DPYTHON_EXECUTABLE=`which python` -DPYTHON_INCLUDE_DIR=${PYTHONHOME}/include/python2.7 -DPYTHON_LIBRARY=$PYTHONHOME/lib/libpython2.7.so ..
-```
+If you Python 2.7 is the highest version of python installed on your computer, you do not need the python related commands above.
 
 Now you should have an installation of *ldmx-sw* in the *ldmx-sw-install* directory.
 
@@ -127,18 +128,11 @@ The build will generate a script for setting up the shell environment that is ne
 Assuming your source and installation directories are the same, you can source the generated setup script as follows:
 
 ``` bash
-. ./ldmx-sw/bin/ldmx-setup-env.sh
+source <path-to-install>/ldmx-sw-install/bin/ldmx-setup-env.sh
 ```
+Once you have executed the above command in your shell, you should be able to execute programs like `ldmx-app` without any additional setup. Now that you have an installation of ldmx-sw, you can move on to [WIKIPAGEABOUTPYTHONCONFIGS]().
 
-The only additional step is adding the Xerces library directory to the load library path:
-
-``` bash
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/xerces/install/dir/lib
-```
-
-Replace the above path with the actual full path to your Xerces library directory.
-
-Once you have executed the above commands in your shell, you should be able to execute programs like `ldmx-sim` without any additional setup.
+---
 
 ## Running the LDMX Simulation Application
 
