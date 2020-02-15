@@ -4,20 +4,17 @@ This page assumes you (the reader) already has experience with `git` and `C++` i
 
 ## 0. Installation and Test Run
 
-Follow the instructions on the [main README](https://github.com/LDMX-Software/ldmx-sw/blob/master/README.md) to build an installation on your local computer. If you are using group resources, your group may already have an installation that you can use (for example, SLAC has a group installation at `/nfs/slac/g/ldmx/software`) and you can skip this step.
+Follow the instructions on [how to install ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Installing-ldmx-sw) to build an installation on your local computer. If you are using group resources, your group may already have an installation that you can use (for example, SLAC has a group installation at `/nfs/slac/g/ldmx/software`) and you can skip this step.
 
 Make sure the installation was built and linked correctly by running `ldmx-app` without any arguments. This should return a help message describing how to use it.
 
 To  use the the SLAC installation, or your own installation at SLAC, please see [these instructions](https://github.com/LDMX-Software/ldmx-sw/wiki/Getting-Started-with-SLAC-Computing).
 
-## 1. Generate Events with `ldmx-sim`
+## 1. Practice using `ldmx-app`
 
 This is another test on your installation, but it gives you more freedom to explore `ldmx-sw`.
 
-`ldmx-sim` is run by using a "steering macro." There are several examples of macro files in the `SimApplication/macros` directory of `ldmx-sw`. Try a few out! Some samples you could try to generate are:
- - 4GeV electrons starting far upstream of target (still hitting the target after being curved by the magnet)
- - 8GeV electrons hitting the center of the ECal (skipping the target)
- - 2GeV muons hitting the ECal or HCal (mimicking muon production)
+`ldmx-app` is run by using a "python configuration file." There are several examples of config files in the `Configuration/python` directory of `ldmx-sw`. Try a few out! Open a few and read them to see what kind of arguments they require. Some of them require a file of events to input, others do not. These python config files are compiled and run as python code before being passed on to C++ to do the main processing. This is nice because you can write regular python code in these configuration files to help make configuring your run easier.
 
 For the purposes of the rest of these exercises, you should have a single file of ~100 events so that it can be analyzed fairly quickly.
 
@@ -25,7 +22,7 @@ For the purposes of the rest of these exercises, you should have a single file o
 
 ### General Description of Processing in `ldmx-app`
 
-`ldmx-app` iterates through all of the events stored in a file. Each of these events has an _event bus_ that contains all of the objects that store data about the event. A good introductory way to think of this analysis is implied by the use of the phrase "event bus". Each file contains a line of buses and each bus stops at each processor in the sequence. Each processor can go onto the bus making additions or just getting information before the bus proceeds to the next processor in the sequence. A processor that is allowed to add objects to the bus are called _producers_ while a processor that is not allowed to add objects is called an _analyzer_. The event bus can contain singular objects or `TClonesArray`s of objects. These `TClonesArray`s are called _collections_, and actually most objects on the event bus are collections. 
+`ldmx-app` iterates through all of the events stored in a file. Each of these events has an _event bus_ that contains all of the objects that store data about the event. A good introductory way to think of this analysis is implied by the use of the phrase "event bus". Each file contains a line of buses and each bus stops at each processor in the sequence. Each processor can go onto the bus making additions or just getting information before the bus proceeds to the next processor in the sequence. A processor that is allowed to add objects to the bus are called _producers_ while a processor that is not allowed to add objects is called an _analyzer_. The event bus can contain singular objects or Standard Template Library (STL) collections of objects. Objects that can be in the event bus are called `EventBusPassenger`s and are listed in the `Event/include/EventDef.h` file. 
 
 ### Exercise
 
