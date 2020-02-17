@@ -55,6 +55,10 @@ If you plan on starting a major (sub)project within the repository like adding a
     - Use an include guard macro name with the style `DIR_CLASS_H_` such as `EVENT_SIMTRACKERHIT_H_`
 - Comments and Doc
   - Use `/** ... */` to denote Doxygen comments in classes and methods.
+- Messages and Warnings
+  - Send messages/info to `std::cout` and prefix your message with `[ MyClass ] : `.
+  - Send warnings to `std::cerr` and prefix your warning with `[ MyClass ] [ WARNING ] : `.
+  - Use the `EXCEPTION_RAISE` macro to throw any run-ending exceptions.
 - Tests
   - Tests should be defined in the `test` directory of a module, and they should have a name similar to `ldmx_my_test`.
 - Programs
