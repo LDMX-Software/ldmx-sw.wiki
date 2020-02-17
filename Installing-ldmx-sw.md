@@ -26,6 +26,7 @@ The [boost](https://www.boost.org/) libraries for C++ give additional and well t
 ```bash
 sudo apt install libboost-all-dev
 ```
+_Note_: This package depends on (and therefore installs) the python 3.6 library. ldmx-sw depends on some functionality from python 2.7, so you will have to either remove the python 3.6 library or point ldmx-sw to python 2.7 specifically in the cmake command below.
 
 ### Xerces
 
