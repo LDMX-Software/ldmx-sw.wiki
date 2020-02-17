@@ -21,6 +21,12 @@ You will need a version of GCC that supports the C++-17 standard. GCC version 7.
 
 You will first need to install or have available at your site a number of external dependencies before building the actual framework.
 
+### Boost
+The [boost]() libraries for C++ give additional and well tested C++ tools that ldmx-sw uses occasionally instead of re-inventing the wheel. On Ubuntu, it is simple enough to install:
+```bash
+sudo apt install libboost-all-dev
+```
+
 ### Xerces
 
 The [Xerces C++](http://xerces.apache.org/xerces-c/download.cgi) framework is required for GDML support in Geant4 so it must be installed first.
