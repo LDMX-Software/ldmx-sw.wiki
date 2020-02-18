@@ -21,3 +21,4 @@ _Note: We are in the middle of a large transition to ldmx-sw v2.0, so a lot of t
 
 ## ldmx-sw v1.7.0 and older
 * [(old) Batch System at SLAC](https://github.com/LDMX-Software/ldmx-sw/wiki/Batch-System-at-SLAC)
+* [(old) Particle Generators](https://github.com/LDMX-Software/ldmx-sw/wiki/Particle-Generators)
