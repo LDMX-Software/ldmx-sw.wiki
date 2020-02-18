@@ -31,3 +31,34 @@ Run: `ldmx-app myConfig.py`
 As I said earlier, you can definitely see all of the capabilities of `Simulator` by looking at the parameters that are available in `Simulator::configure`. Two parameters that I would like to point out is `preInitCommands` and `postInitCommands`. These parameters are given directly to the Geant4 UI as a string, so you can still access Geant4 directly using these commands.
 
 The hope is to remove any need for Geant4-style messengers inside of ldmx-sw, but until then, you can use Geant4-style messengers through these commands.
+
+---
+### Simple Configuration
+Here is a simple configuration file that should generate a sample of 10 events without any biasing or signal and reconstructs the ECal and HCal hits. Make sure to sym-link the detector gdml files and the magnetic field map dat file to your current directory before running `ldmx-app simpleSim.py`.
+```python
+#simpleSim.py
+p = ldmxcfg.Process( "simpleSim" )
+
+p.libraries.append( "libEventProc.so" )
+p.libraries.append( "libSimApplication.so" )
+
+from LDMX.SimApplication.basicOneElectron import basicOneElectron
+basicOneElectron.parameters[ "detector"  ] = "detector.gdml"
+basicOneElectron.parameters[ "runNumber" ] = 1
+
+from LDMX.EventProc.ecalDigis import ecalDigis
+
+from LDMX.EventProc.hcalDigis import hcalDigis
+
+p.sequence = [
+    basicOneElectron,
+    ecalDigis,
+    hcalDigis
+]
+
+p.maxEvents = 10
+
+p.logFrequency = 1
+
+p.printMe()
+```
