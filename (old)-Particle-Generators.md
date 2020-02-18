@@ -1,4 +1,7 @@
+_This page documents how particle generators worked for ldmx-sw v1.7.0 and older._
+
 # Generators
+
 ***
 1. Common Settings
 - Beamspot
