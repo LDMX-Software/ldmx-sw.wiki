@@ -7,6 +7,7 @@ _Note: We are in the middle of a large transition to ldmx-sw v2.0, so a lot of t
 * [Startup Excercises](https://github.com/LDMX-Software/ldmx-sw/wiki/Startup-Exercises)
 * [Processing Outside ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Processing-Outside-of-ldmx-sw)
 * [Running and Configuring `ldmx-app`](https://github.com/LDMX-Software/ldmx-sw/wiki/Running-and-configuring-ldmx-app)
+* [Generating Simulation Samples](https://github.com/LDMX-Software/ldmx-sw/wiki/Generating-Simulation-Samples)
 
 ## More Detail
 * [Contributing to ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Contributing-to-ldmx-sw)
