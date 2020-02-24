@@ -37,6 +37,8 @@ The hope is to remove any need for Geant4-style messengers inside of ldmx-sw, bu
 Here is a simple configuration file that should generate a sample of 10 events without any biasing or signal and reconstructs the ECal and HCal hits. Make sure to sym-link the detector gdml files and the magnetic field map dat file to your current directory before running `ldmx-app simpleSim.py`.
 ```python
 #simpleSim.py
+from LDMX.Framework import ldmxcfg
+
 p = ldmxcfg.Process( "simpleSim" )
 
 p.libraries.append( "libEventProc.so" )
