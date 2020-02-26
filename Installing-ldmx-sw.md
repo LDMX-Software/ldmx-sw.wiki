@@ -6,6 +6,13 @@ You will need the following build tools available in your environment before beg
 
 The software has been built and tested on CentOS7 and RHEL6.  Using an older Linux releases such as RHEL6 or SLC6 will require you to install and use a more up to date compiler than the default system one. Mac iOS users have been able to compile ldmx-sw as well.
 
+### git
+
+You are seeing this on GitHub, but make sure your computer has `git` installed. On Ubuntu:
+```bash
+sudo apt install git
+```
+
 ### CMake
 
 You should have at least CMake 3.0 installed on your machine, and preferably a current version from the [CMake website](https://cmake.org).  As of this writing, the current CMake version is the 3.6.2 release.  The installation will not work with any 2.x version of cmake, which is too old. On Ubuntu, the version of cmake in the repositories is new enough:
