@@ -99,7 +99,7 @@ wget https://root.cern.ch/download/root_v6.16.00.source.tar.gz
 tar -zxvf root_v6.16.00.source.tar.gz
 mkdir root-6.16.00-build
 cd root-6.16.00-build
-cmake -DCMAKE_INSTALL_PREFIX=../root-6.16.00-install -Dgdml=ON -Dcxx17=ON ../root-6.06.08
+cmake -DCMAKE_INSTALL_PREFIX=../root-6.16.00-install -Dgdml=ON -Dgnuinstall=ON -Dcxx17=ON ../root-6.16.00
 make install
 ```
 
