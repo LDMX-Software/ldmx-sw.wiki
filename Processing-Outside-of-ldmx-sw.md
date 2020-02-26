@@ -1,6 +1,7 @@
 There is [a repository](https://github.com/LDMX-Software/ldmx-analysis) that already has implemented a few processors that can be compiled outside of ldmx-sw. This repository is a good place to start. You can try forking it to your own GitHub account and then playing around from there.
 
 The rest of this page details the minimum requirements (that is accomplished by the linked repo) in order to compile EventProcessors outside of ldmx-sw.
+
 ---
 
 With some fancy `cmake` nonsense, you can write an `EventProcessor` outside of ldmx-sw. This allows you to compile your processor separately than ldmx-sw which means your compiling time drastically decreases. _Currently, you are only able to use the event objects listed in `Event/EventDef.h` when compiling a processor outside of ldmx-sw._
