@@ -114,26 +114,35 @@ Depending on what extra tools you want to use in ROOT, you should supply your ow
 
 # Building ldmx-sw
 
-Now that Geant4 is installed with GDML support along with ROOT, you should be able to compile the LDMX software framework.
+Now that Geant4 and ROOT are installed with GDML support, you should be able to compile the LDMX software framework. We have finally made it!
 
-These commands should install the software locally:
-
-``` bash
+First, you need to download the `ldmx-sw` repository and make a build directory.
+```bash
 git clone https://github.com/LDMXAnalysis/ldmx-sw.git
 cd ldmx-sw
 mkdir build; cd build;
-source <path-to-root-install>/bin/thisroot.sh
-source <path-to-geant4-install>/bin/geant4.sh
-export XercesC_DIR="<path-to-xerces-c-install>"
-export PYTHONHOME="<path-to-python2.7-install>"
-source ${PYTHONHOME}/etc/profile.d/init.sh
-cmake -DXercesC_DIR=$XercesC_DIR -DPYTHON_EXECUTABLE=`which python` -DPYTHON_INCLUDE_DIR=${PYTHONHOME}/include/python2.7 -DPYTHON_LIBRARY=${PYTHONHOME}/lib/libpython2.7.so -DCMAKE_INSTALL_PREFIX=../ldmx-sw-install ..
-make install
 ```
 
-If you Python 2.7 is the highest version of python installed on your computer, you do not need the python related commands above.
+You need to tell `ldmx-sw` where its dependencies are. There are a few ways to do this. The simpler way is to `source` various setup scripts of the dependencies:
+```bash
+source <path-to-root-install>/bin/thisroot.sh
+source <path-to-geant4-install>/bin/geant4.sh
+```
 
-Now you should have an installation of *ldmx-sw* in the *ldmx-sw-install* directory.
+But not all of our dependencies have a setup script, so you do need to provide some parameters to `cmake`. If you don't want to run these setup scripts (for whatever reason), you can provide more `cmake` parameters to define where these dependencies are. Here is an example `cmake` command. The `cmake` command needs to be run from within the build directory and it may change depending on what your specific building environment is.
+```bash
+cmake -DCMAKE_INSTALL_PREFIX=../install -DXercesC_DIR=<path-to-xerces-c-install> ../
+```
+For a customization example, if your computer has a python3 version installed, you will need to use the custom python parameters in cmake. These parameters go before the final `../` in the `cmake` command above.
+```bash
+-DPYTHON_EXECUTABLE=`which python` -DPYTHON_INCLUDE_DIR=${PYTHONHOME}/include/python2.7 -DPYTHON_LIBRARY=${PYTHONHOME}/lib/libpython2.7.so
+```
+
+After the `cmake` step exits without any errors, you can build and install `ldmx-sw` with the following command
+```bash
+cmake --build . --target install
+```
+Now you have an installation of *ldmx-sw* in the *ldmx-sw-install* directory.
 
 ## Setting Up the Environment 
 
