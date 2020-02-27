@@ -47,7 +47,7 @@ tar -zxvf xerces-c-3.2.0.tar.gz
 cd xerces-c-3.2.0
 mkdir install
 cmake -DCMAKE_INSTALL_PREFIX=$PWD/install
-make install
+cmake --build . --target install
 cd install
 export XercesC_DIR=$PWD
 ```
@@ -73,7 +73,7 @@ Geant4 is then built by issuing the following commands:
 mkdir build; cd build
 cmake -DGEANT4_USE_GDML=ON -DGEANT4_INSTALL_DATA=ON -DXERCESC_ROOT_DIR=$XercesC_DIR \
     -DGEANT4_USE_OPENGL_X11=ON -DCMAKE_INSTALL_PREFIX=../install ..
-make install
+cmake --build . --target install
 cd ../install
 export G4DIR=$PWD
 ```
@@ -107,7 +107,7 @@ tar -zxvf root_v6.16.00.source.tar.gz
 mkdir root-6.16.00-build
 cd root-6.16.00-build
 cmake -DCMAKE_INSTALL_PREFIX=../root-6.16.00-install -Dgdml=ON -Dgnuinstall=ON -Dcxx17=ON ../root-6.16.00
-make install
+cmake --build . --target install
 ```
 
 Depending on what extra tools you want to use in ROOT, you should supply your own extra CMake arguments to enable them. When you source `thisroot.sh`, it defines the bash environment variable `ROOTSYS` to be the locations of the install.
