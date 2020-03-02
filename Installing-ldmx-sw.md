@@ -155,6 +155,10 @@ source <path-to-install>/ldmx-sw-install/bin/ldmx-setup-env.sh
 ```
 Once you have executed the above command in your shell, you should be able to execute programs like `ldmx-app` without any additional setup. Now that you have an installation of ldmx-sw, you can move on to some [Startup Excercises](https://github.com/LDMX-Software/ldmx-sw/wiki/Startup-Exercises) (practice makes perfect!).
 
+## Next Steps
+
+Now that you have an installation of ldmx-sw, you can start writing your own processors to start studying physics! Fork the [kickstart repository](https://github.com/LDMX-Software/ldmx-analysis) and you can start writing your own processors in there.
+
 ## Help
 
 Comments, suggestions or cries for help can be sent to [Omar Moreno](mailto:omoreno@slac.stanford.edu) or posted in the [#simulation channel](https://ldmxsoftware.slack.com/messages/simulation/) of the [LDMX Software Slack](https://ldmxsoftware.slack.com/).  
