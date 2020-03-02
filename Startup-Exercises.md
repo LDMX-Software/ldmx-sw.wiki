@@ -26,6 +26,8 @@ For the purposes of the rest of these exercises, you should have a single file o
 
 ### Exercise
 
+You can write your own processors in a fork of the [kickstart repository](https://github.com/LDMX-Software/ldmx-analysis). This repo requires you to provide it a path to your ldmx-sw installation, but after that, you don't need to compile ldmx-sw anymore!
+
 Write your own `Analyzer` that makes some sort of histogram. The default example is the `DummyAnalyzer` in the `Framework` module. You can also generate an analyzer template using the `NewProcessor.py` script in the `utils` directory of the `ldmx-sw-scripts` [repository](https://github.com/LDMX-Software/ldmx-sw-scripts). You'll need to check this out if you'd  like to use it:
 
 `git clone https://github.com/LDMX-Software/ldmx-sw-scripts.git`
