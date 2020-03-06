@@ -112,6 +112,16 @@ cmake --build . --target install
 
 Depending on what extra tools you want to use in ROOT, you should supply your own extra CMake arguments to enable them. When you source `thisroot.sh`, it defines the bash environment variable `ROOTSYS` to be the locations of the install.
 
+### xgboost
+
+The `xgboost` library is used by the `EcalVetoProcessor` to run the boosted decision tree (BDT).
+If you don't need to run the ECal veto, this dependency is optional.
+The easiest way to install `xgboost` is to use `pip`:
+```bash
+pip install xgboost
+```
+Other methods can be found on [xgboost's documentation](https://xgboost.readthedocs.io/en/latest/build.html).
+
 # Building ldmx-sw
 
 Now that Geant4 and ROOT are installed with GDML support, you should be able to compile the LDMX software framework. We have finally made it!
