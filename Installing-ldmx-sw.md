@@ -62,9 +62,8 @@ You need to have a local Geant4 installation available with GDML enabled.  You c
 LDMX uses a custom version of Geant4 10.02.p03 that includes modifications to the range in which the Bertini Cascade model is used and fixes to the calculation of the Gamma to mu+mu- matrix element.  This version of geant4 can be cloned from github as follows: 
 
 ``` bash
-git clone https://github.com/LDMXAnalysis/geant4.git 
+git clone -b LDMX.10.2.3_v0.3 --single-branch https://github.com/LDMXAnalysis/geant4.git 
 cd geant4
-git checkout tags/LDMX.10.2.3_v0.3 -b LDMX.10.2.3_v0.3
 ```
 
 Geant4 is then built by issuing the following commands:
@@ -80,7 +79,7 @@ export G4DIR=$PWD
 
 If you get errors about Xerces not being found, then check that the path you provided is correct and that the directory contains a lib dir with the Xerces so (shared library) files.
 
-Installing on Ubuntu laptops (us: Linux Mint) can require a couple of dependencies to fix the errors: EXPAT error, Could not find X11, Could not find X11 headers, Could not find OpenGL. Add `-DGEANT4_USE_SYSTEM_EXPAT=OFF' to the CMake argument, before the last `..', and install these dependencies before the CMake step:
+Installing on Ubuntu laptops (us: Linux Mint) can require a couple of dependencies to fix the errors: EXPAT error, Could not find X11, Could not find X11 headers, Could not find OpenGL. Add `-DGEANT4_USE_SYSTEM_EXPAT=OFF'` to the CMake argument, before the last `..`, and install these dependencies before the CMake step:
 
 ``` bash
 sudo apt install libx11-dev libxmu-dev libgl1-mesa-dev
