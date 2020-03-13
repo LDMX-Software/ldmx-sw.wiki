@@ -4,7 +4,7 @@ This page assumes you (the reader) already has experience with `git` and `C++` i
 
 ## 0. Installation and Test Run
 
-Follow the instructions on [how to install ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Installing-ldmx-sw) to build an installation on your local computer. If you are using group resources, your group may already have an installation that you can use (for example, SLAC has a group installation at `/nfs/slac/g/ldmx/software`) and you can skip this step.
+Follow the instructions on [how to install ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Installing-ldmx-sw) to build an installation on your local computer. If you are using group resources, your group may already have an installation that you can use and you can skip this step.
 
 Make sure the installation was built and linked correctly by running `ldmx-app` without any arguments. This should return a help message describing how to use it.
 
@@ -16,7 +16,13 @@ This is another test on your installation, but it gives you more freedom to expl
 
 `ldmx-app` is run by using a "python configuration file." There are several examples of config files in the `Configuration/python` directory of `ldmx-sw`. Try a few out! Open a few and read them to see what kind of arguments they require. Some of them require a file of events to input, others do not. These python config files are compiled and run as python code before being passed on to C++ to do the main processing. This is nice because you can write regular python code in these configuration files to help make configuring your run easier.
 
-For the purposes of the rest of these exercises, you should have a single file of ~100 events so that it can be analyzed fairly quickly.
+For the purposes of the rest of these exercises, you should have a single file of ~100 events so that it can be analyzed fairly quickly. If you want to skip to writing your own analyzers and you already have an event file, then you can skip to the next exercise.
+
+### More practice with `ldmx-app`
+
+In this section, we will generate a small simulation sample and run it through several processors already build inside of ldmx-sw. This provides practice with writing a python configuration file while also testing your ldmx-sw installation for any problems.
+
+Read through [Running and Configuring `ldmx-app`](https://github.com/LDMX-Software/ldmx-sw/wiki/Running-and-configuring-ldmx-app) to learn more about the python configuration scripts. The configuration script provided there gives an example of a script you could use to generate the small event file to analyze. Feel free to mess around with the parameters and look at the processors used in that script to make your sample your own and learn more!
 
 ## 2. Analyze a sample using `ldmx-app`
 
@@ -36,10 +42,10 @@ A more specific exercise is given below.
 
 ### Goal: Fill a Histogram with the Transverse Momenta of All Particles
 
-1. Use the `NewProcessory.py` script to generate a new analyzer in your version of `ldmx-sw`.
-2. Make sure your new processor can be added to the processing sequence by having it print "Hello World" to the screen for each event. We tell `ldmx-app` what to do by using a python configuration file. There are some examples in `Configuration/python` to help you figure it out.
+1. Use the `NewProcessor.py` script to generate a new analyzer in your fork of ldmx-analysis.
+2. Make sure your new processor can be added to the processing sequence by having it print "Hello World" to the screen for each event. You will need to add your new processor to a python configuration file (like you used above) and have the processor in the sequence provided to the ldmx process.
 3. Look at `DummyAnalyzer` to see how to list all of the products in each of your events. Get your analyzer to print out the PDG IDs of all of the simulated particles for each of the events in your sample.
-4. Now that you have the collection of simulated particles, have your analyzer fill a histogram of the transverse momentum of each of the simulated particles. The `DummyAnalyzer` also fills a simple histogram, but it does not use the collection of simulated particles.
+4. Now that you have the collection of simulated particles in your analyzer, have your analyzer fill a histogram of the transverse momentum of each of the simulated particles. The `DummyAnalyzer` also fills a simple histogram, but it does not use the collection of simulated particles.
 
 ## 3. Construct a Producer using a pre-defined event object
 
@@ -52,10 +58,13 @@ All of the event objects that can be added to the event bus are in the `Event` m
 2. Generate a new producer template using `NewProcessor.py` and make sure that it can be added to the processing sequence by having it print the number of `HcalHits` in each event.
 3. Design your veto. Look at the `DummyProducer` and `HcalVetoProcessor` to find out different ways to add your object to the event bus.
 4. Make sure your new object is being stored in the output file by opening it in `root`.
+
 #### Bonus:
-5. There is a way to tell `ldmx-app` to skip an event (i.e. not save it in the output file) from within a processor. Can you make your veto actually skip events that would have failed to pass it? Hint: You have to put new code in both your producer's source file *and* your python configuration file.
+5. There is a way to tell `ldmx-app` to skip an event (i.e. not save it in the output file) from within a processor. Can you make your veto actually skip events that would have failed to pass it? Hint: You have to put new code in both your producer's source file *and* your python configuration file. There are examples of this in the `Configuration/python` directory of ldmx-sw.
 
 ## 4. Construct a Producer and your own event object
+
+_Note: Currently, in order to write your own event object, you need to make additions to ldmx-sw and re-build and re-install ldmx-sw after these additions._
 
 You've already written a producer in the previous exercise, but you were constrained to only using objects that have already been written for a different purpose. This is not how most new producers work. Most new producers have a corresponding new event object developed with it.
 
@@ -66,19 +75,19 @@ Before you get started there are some things you need to know about the simulati
  - G4 uses the `TrackID` as a unique identifier for each particle, _but_ it is not perfect. In some interactions, the track ID changes even though we would consider one of the products to be the same as one of the incoming particles.
  - The kinematic information stored in `SimParticle` is what the particle had *at creation*. This is especially important to consider when looking at the primary electron.
  - The end point stored in `SimParticle` is when the given track ID is no longer used. This *may or may not* be the point where the particle actually is stopped or destroyed because there are interactions that change the track ID in G4 without destroying the particle.
- - Not all of the particles generated by G4 are stored in the simulation file. This is because thousands of particles are generated in the particle shower in the ECal, and storing them all would take too much space. This is important to remember when using the references to other particles. For example, the particle stored as the "parent" is the earliest ancestor that is going to be saved in the file, which is not necessarily the direct parent of that particle.
+ - Not all of the particles generated by G4 are stored in the simulation file. This is because thousands of particles are generated in the particle shower in the ECal, and storing them all would take too much space. This is important to remember when using the references to other particles. For example, the particle stored as the "parent" is may or may not be stored as well.
 
 Now we are ready to track the path of the primary electron in the event.
 
 0. We want to know the full kinematic information for the primary electron along its journey. Start by thinking of what we need to find and how we could calculate it if it isn't directly available in the data file. This isn't as easy as taking the starting and ending points stored in `SimParticle`. These points don't take into account any scattering that occurs along the particle's real path in the simulation which would lead to a curved path instead of a straight line.
-1. Make a producer template and use it to try to track the primary electron through the first few events in your file. What collections do you need to get? How do you determine the electrons energy or momentum at a specific time/place? Print this information to your screen to see if it makes sense.
-2. Write a C++ class that will store this path information for the primary electron and follow the [instructions](https://github.com/LDMX-Software/ldmx-sw/wiki/Adding-a-new-class-to-the-ldmx-framework-ROOT-dictionary) on how to add it to the LDMX ROOT dictionary.
+1. Make a producer template and use it to try to track the primary electron through the first few events in your file. What collections do you need to get? How do you determine the electrons energy or momentum at a specific time/place? Print this information to your screen to see if it makes sense. This processor can be in your ldmx-analysis repository. Only the new event bus object needs to be inside of ldmx-sw.
+2. Write a C++ class that will store this path information for the primary electron and follow the [instructions](https://github.com/LDMX-Software/ldmx-sw/wiki/Creating-a-new-Event-Bus-Object on how to add it to the LDMX event bus. This step is complicated and _will_ take some patience.
 3. Add your object to the event bus and check that it is being added. How would you check that the path is being determined correctly? How would you check that the momentum/energy at each point along the path is being determined correctly?
 4. Write an analyzer to make a histogram of the real path length of the primary electron (_not_ the straight line distance between the starting and ending points). You could make this histogram inside of your producer, but you should make a separate analyzer to double check that the object you added to the event bus can be accessed by other processors.
 
 ## 5. Draw your new event object in `ldmx-eve`
 
-_Note: The Event Display is not as cleanly structured as the other parts you have worked with. This exercise may take longer than the previous ones due to this complexity._
+_Note: The Event Display is not as cleanly structured as the other parts you have worked with. This exercise may take longer than the previous ones due to this complexity. It also requires your additions to be made inside of ldmx-sw instead of in your personal ldmx-analysis repository._
 
 You now have a file containing the path of the primary electron for each event. This is a very visual object and it would be nice to be able to see what the path of the primary electron looks like. `ldmx-eve` is the event display tool inside of `ldmx-sw`, and you can add your object to the list of objects that are drawn so that you can see what your path looks like.
 
