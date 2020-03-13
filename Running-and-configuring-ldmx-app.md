@@ -19,57 +19,63 @@ Arguments after the `.py` file on the commandline will be passed to the script a
 # The Configuration Script
 
 ## An example configuration script
-    #!/usr/bin/python
+```python
+#!/usr/bin/python
 
-    import sys
+import sys
 
-    # we need the ldmx configuration package to construct the object
-    from LDMX.Framework import ldmxcfg
+# we need the ldmx configuration package to construct ldmx objects
+from LDMX.Framework import ldmxcfg
 
-    # first, we define the process, which must have a name which identifies this
-    # processing pass ("pass name").
-    p=ldmxcfg.Process("redigi")
+# first, we define the process, which must have a name which identifies this
+# processing pass ("pass name").
+p=ldmxcfg.Process("practice")
 
-    # Currently, we need to explicitly identify plugin libraries which should be
-    # loaded.  In future, we do not expect this be necessary
-    p.libraries.append("libEventProc.so")
+# Currently, we need to explicitly identify plugin libraries which should be
+# loaded.  In future, we do not expect this be necessary
+p.libraries.append("libEventProc.so") #reconstruction processors
+p.libraries.append("libSimApplication.so") #simulation processor
 
-    # load the template hcalDigis configuration from its python file
-    from LDMX.EventProc.hcalDigis import hcalDigis
+# load the template reconstruction configuration from its python file
+#    these templates define sensible default values for the parameters for these processors
+from LDMX.EventProc.ecalDigis import ecalDigis
+from LDMX.EventProc.hcalDigis import hcalDigis
 
-    # change the noise level (for testing)
-    hcalDigis.parameters["meanNoise"] = 1.5
+# But you can still change parameters if you want to
+#   change the noise level in the HCal (for testing)
+hcalDigis.parameters["meanNoise"] = 1.5
     
-    # create an analyzer which will do some plotting
-    ploto=ldmxcfg.Analyzer("ploto","ldmx::DummyAnalyzer")
+# load a simulator template to generate the simulated events
+from LDMX.SimApplication.basicOneElectron import basicOneElectron
+basicOneElectron.parameters[ "detector" ] = "detector.gdml" #need to provide path to detector description
+basicOneElectron.parameters[ "runNumber" ] = 1 #need to provide a number identifying this sim run
+        
+# set the maximum number of events to process
+p.maxEvents=1000
 
-    # set the parameter which tells the analyzer which collection of hits to plot
-    ploto.parameters["caloHitCollection"]="hcalDigis"
+# Define the sequence of event processors to be run
+p.sequence=[ basicOneElectron , hcalDigis , ecalDigis ]
 
-    # set the maximum number of events to process
-    p.maxEvents=1000
+# Provide the list of output files to produce
+#   When using the simulator to produce events, only one output file is necessary
+p.outputFiles=["ldmx_basicOneElectron_events.root"]
 
-    # set the name of the ROOT histogram file to create
-    p.histogramFile="histo.root"
+# Utility function to interpret and print out the configuration to the screen
+p.printMe()
+```
 
-    # Define the sequence of event processors to be run
-    p.sequence=[hcalDigis,ploto]
-
-    # Provide the list of input files to run on
-    p.inputFiles=["ldmx_digi_events.root"]
-
-    # Provide the list of output files to produce, either one to contain the results of all input files 
-    # or one output file name per input file name
-    p.outputFiles=["ldmx_redigi_events.root"]
-
-    # Utility function to interpret and print out the configuration to the screen
-    p.printMe()
+In order for the above python configuration to run properly, you will need to sym-link the detector description and magnetic field map to your current working directory.
+```bash
+ln -s <path-to-ldmx-sw-install>/data/fieldmap/Bmap* .
+ln -s <path-to-ldmx-sw>/Detectors/data/ldmx-det-full-v12-fieldmap-magnet/* .
+```
 
 ## The Process Object
 
-The Process object represents the overall processing step.  It must be included in any `ldmx-app` configuration.  When the Process is constructed, the user must provide a processing pass name.  This processing pass name is used to identify the products in the data file and cannot be repeated when later processing the same file.  The pass name is useful when a file has been processed multiple times -- for example, when reprocessing a file with new calibration constants.  In the example above, the process name is `digi`, so the line which constructs the Process is:
-
-    p=ldmxcfg.Process("digi")
+The Process object represents the overall processing step.  It must be included in any `ldmx-app` configuration.  When the Process is constructed, the user must provide a processing pass name.  This processing pass name is used to identify the products in the data file and cannot be repeated when later processing the same file.  The pass name is useful when a file has been processed multiple times -- for example, when reprocessing a file with new calibration constants.  In the example above, the process name is `practice`, so the line which constructs the Process is:
+```python
+p = ldmxcfg.Process("practice")
+```
 
 ## Tips and Tricks
 
