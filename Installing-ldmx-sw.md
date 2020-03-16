@@ -127,7 +127,7 @@ Now that Geant4 and ROOT are installed with GDML support, you should be able to 
 
 First, you need to download the `ldmx-sw` repository and make a build directory.
 ```bash
-git clone https://github.com/LDMXAnalysis/ldmx-sw.git
+git clone https://github.com/LDMX-Software/ldmx-sw.git
 cd ldmx-sw
 mkdir build; cd build;
 ```
@@ -161,6 +161,8 @@ Now you need to tell your computer where the _ldmx-sw_ install is. This can be d
 
 ``` bash
 export LDMX_INSTALL_PREFIX=/full/path/to/ldmx/install
+source <path-to-root-install>/bin/thisroot.sh
+source <path-to-geant4-install>/bin/geant4.sh
 export LD_LIBRARY_PATH=$LDMX_INSTALL_PREFIX/lib:$LD_LIBRARY_PATH
 export PATH=$LDMX_INSTALL_PREFIX/bin:$PATH
 export PYTHONPATH=$LDMX_INSTALL_PREFIX/lib/python:$PYTHONPATH
