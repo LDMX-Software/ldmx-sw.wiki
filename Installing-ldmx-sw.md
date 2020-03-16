@@ -157,21 +157,22 @@ Now you have an installation of *ldmx-sw* in the *ldmx-sw-install* directory.
 
 The build will generate a script for setting up the shell environment that is necessary to run the binaries.  The script is automatically copied to the `bin` directory of your installation directory when running `make install`.
 
-Assuming your source and installation directories are the same, you can source the generated setup script as follows:
+Now you need to tell your computer where the _ldmx-sw_ install is. This can be done by running the following lines (it might make things easier if you put these lines in your `.bash_profile` so that they are automatically run when you open a new terminal).
 
 ``` bash
-source <path-to-install>/ldmx-sw-install/bin/ldmx-setup-env.sh
+export LD_LIBRARY_PATH=<path-to-install>/lib:$LD_LIBRARY_PATH
+export PATH=<path-to-install/bin:$PATH
+export PYTHONPATH=<path-to-install>/lib/python:$PYTHONPATH
 ```
-Once you have executed the above command in your shell, you should be able to execute programs like `ldmx-app` without any additional setup. Now that you have an installation of ldmx-sw, you can move on to some [Startup Excercises](https://github.com/LDMX-Software/ldmx-sw/wiki/Startup-Exercises) (practice makes perfect!).
+Once you have executed the above command in your shell, you should be able to execute programs like `ldmx-app` without any additional setup.
 
 ## Next Steps
 
-Now that you have an installation of ldmx-sw, you can start writing your own processors to start studying physics! Fork the [kickstart repository](https://github.com/LDMX-Software/ldmx-analysis) and you can start writing your own processors in there.
+Now that you have an installation of ldmx-sw, you can start writing your own processors to start studying physics! Fork the [kickstart repository](https://github.com/LDMX-Software/ldmx-analysis) and you can start writing your own processors in there. You can also check out some [Startup Excercises](https://github.com/LDMX-Software/ldmx-sw/wiki/Startup-Exercises) (practice makes perfect!).
 
 ## Help
 
-Comments, suggestions or cries for help can be sent to [Omar Moreno](mailto:omoreno@slac.stanford.edu) or posted in the [#simulation channel](https://ldmxsoftware.slack.com/messages/simulation/) of the [LDMX Software Slack](https://ldmxsoftware.slack.com/).  
-
+Comments, suggestions or cries for help can be sent to [Omar Moreno](mailto:omoreno@slac.stanford.edu) or posted in the #getting_started channel of the [LDMX Software Slack](https://ldmxsoftware.slack.com/).  
 
 ## References
 
