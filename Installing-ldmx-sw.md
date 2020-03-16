@@ -160,9 +160,10 @@ The build will generate a script for setting up the shell environment that is ne
 Now you need to tell your computer where the _ldmx-sw_ install is. This can be done by running the following lines (it might make things easier if you put these lines in your `.bash_profile` so that they are automatically run when you open a new terminal).
 
 ``` bash
-export LD_LIBRARY_PATH=<path-to-install>/lib:$LD_LIBRARY_PATH
-export PATH=<path-to-install/bin:$PATH
-export PYTHONPATH=<path-to-install>/lib/python:$PYTHONPATH
+export LDMX_INSTALL_PREFIX=/full/path/to/ldmx/install
+export LD_LIBRARY_PATH=$LDMX_INSTALL_PREFIX/lib:$LD_LIBRARY_PATH
+export PATH=$LDMX_INSTALL_PREFIX/bin:$PATH
+export PYTHONPATH=$LDMX_INSTALL_PREFIX/lib/python:$PYTHONPATH
 ```
 Once you have executed the above command in your shell, you should be able to execute programs like `ldmx-app` without any additional setup.
 
