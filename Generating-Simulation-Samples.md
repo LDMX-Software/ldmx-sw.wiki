@@ -68,5 +68,7 @@ p.maxEvents = 10
 
 p.logFrequency = 1
 
+p.outputFiles = [ "output.root" ]
+
 p.printMe()
 ```
