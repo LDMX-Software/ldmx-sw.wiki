@@ -2,6 +2,6 @@ This page details all of the parameters you can use to tune the simulation to be
 
 _In Development, check back shortly_
 
-| Parameter | Description |
-| --- | --- |
-|`test` | A test parameter |
+Parameter | Description
+--- | ---
+`test` | A test parameter
