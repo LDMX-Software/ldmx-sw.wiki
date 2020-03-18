@@ -45,7 +45,7 @@ Here is a simple configuration file that should generate a sample of 10 events w
 #simpleSim.py
 from LDMX.Framework import ldmxcfg
 
-p = ldmxcfg.Process( "simpleSim" )
+p = ldmxcfg.Process( "sim" )
 
 p.libraries.append( "libEventProc.so" )
 p.libraries.append( "libSimApplication.so" )
