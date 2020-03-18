@@ -155,19 +155,17 @@ Now you have an installation of *ldmx-sw* in the *ldmx-sw-install* directory.
 
 ## Setting Up the Environment 
 
-The build will generate a script for setting up the shell environment that is necessary to run the binaries.  The script is automatically copied to the `bin` directory of your installation directory when running `make install`.
-
 Now you need to tell your computer where the _ldmx-sw_ install is. This can be done by running the following lines (it might make things easier if you put these lines in your `.bash_profile` so that they are automatically run when you open a new terminal).
 
 ``` bash
-export LDMX_INSTALL_PREFIX=/full/path/to/ldmx/install
-source <path-to-root-install>/bin/thisroot.sh
-source <path-to-geant4-install>/bin/geant4.sh
+export LDMX_INSTALL_PREFIX=/full/path/to/ldmx/install #need to change this line
+source <path-to-root-install>/bin/thisroot.sh #need to change this line
+source <path-to-geant4-install>/bin/geant4.sh #need to change this line
 export LD_LIBRARY_PATH=$LDMX_INSTALL_PREFIX/lib:$LD_LIBRARY_PATH
 export PATH=$LDMX_INSTALL_PREFIX/bin:$PATH
 export PYTHONPATH=$LDMX_INSTALL_PREFIX/lib/python:$PYTHONPATH
 ```
-Once you have executed the above command in your shell, you should be able to execute programs like `ldmx-app` without any additional setup.
+Once you have executed the above commands in your shell, you should be able to execute programs like `ldmx-app` without any additional setup.
 
 ## Next Steps
 
