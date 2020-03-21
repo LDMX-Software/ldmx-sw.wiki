@@ -65,6 +65,6 @@ cd build;
 
 6. The environment script I wrote has written a function that does the cmake step, so (in the build directory) run `ldmxcmake` to do the configuration step.
 
-7. Then (still in the build directory), run `cmake --build . --target install -- -j4` to build and install ldmx-sw. If the build/install steps exit cleanly, your developments are installed at `$LDMX_INSTALL_PREFIX` and you can run them using the programs in that directory. The install prefix is by default `/nfs/slac/g/ldmx/users/$USER/ldmx-sw/install`.
+7. Then (still in the build directory), run `cmake --build . --target install -- -j4` to build and install ldmx-sw. If the build/install steps exit cleanly, your developments are installed at `$LDMX_INSTALL_PREFIX` and you can run them using the programs in that directory. The install prefix is by default `$LDMXBASE/ldmx-sw/install`.
 
 8. Now you can edit ldmx-sw or simply use the install with the [kickstart repository](https://github.com/LDMX-Software/ldmx-analysis) to start doing physics!
