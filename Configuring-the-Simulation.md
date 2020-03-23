@@ -24,6 +24,9 @@ Parameter | Type | Accessed By | Description
 
 ### Biasing
 
+Biasing is helpful for efficiently simulating the detector's response to various events.
+The biasing parameters are given directly to the simulation and are listed below.
+
 Parameter | Type | Accessed By | Description
 --- | --- | --- | ---
 `biasing.enabled` | bool | DetectorConstruction and RunManager | Should we bias?
