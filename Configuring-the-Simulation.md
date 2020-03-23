@@ -49,7 +49,7 @@ Several of these generators can be used at once, although not all combinations h
 
 This generator is the basic Geant4 particle gun. It can shoot one particle of a definite position and momentum into the simulation.
 
-Parameter | Type | Accessed By Description
+Parameter | Type | Accessed By | Description
 --- | --- | --- | ---
 `gun.particle` | string | ParticleGun | Geant4 name of particle to use
 `gun.energy` | double | ParticleGun | Energy of primary particle (GeV)
@@ -70,7 +70,7 @@ Parameter | Type | AccessedBy | Description
 This generator uses a previously generated simulation file to re-do the simulation. It has two modes that control how the previously generated data is used.
 
 Parameter | Type | AccessedBy | Description
---- | --- | ---
+--- | --- | --- | ---
 `rootPrimaryGenUseSeed` | int | RunManager | Should the simulation use a new seed or use the seed stored in the root file?
 `rootResimPath` | string | PrimaryGeneratorManager | Full path to `.root` file to simulate over
 `rootPrimaryGenRunMode` | int | PrimaryGeneratorManager | Mode of interpretation
@@ -86,7 +86,7 @@ This generator is the "General Particle Source". It is implemented in Geant4, an
 This generator is the Multi-particle gun. It can generate multiple copies of the same primary particle with the same kinematics. The number of primaries it generates can also be Poisson distributed.
 
 Parameter | Type | AccessedBy | Description
---- | --- | ---
+--- | --- | --- | ---
 `mpg.nParticles` | int | PrimaryGeneratorManager | number of particles to create (or the mean of the Poisson distribution)
 `mpg.enablePoisson` | bool | PrimaryGeneratorManager | Should the number of particles be Poisson distributed?
 `mpg.pdgID` | int | PrimaryGeneratorManager | PDG ID of the particle(s) to be the primary
