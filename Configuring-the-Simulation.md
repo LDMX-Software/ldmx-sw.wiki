@@ -2,7 +2,8 @@ This page details all of the parameters you can use to tune the simulation to be
 
 _In Development, check back shortly_
 
-### General
+General
+---
 
 Like any other Producer, the simulation is configured by passing parameters to it in the python configuration file.
 ```python
@@ -39,7 +40,8 @@ Parameter | Type | Accessed By | Description
 `biasing.threshold` | double | DetectorConstruction | Minium energy threshold to bias (MeV)
 `biasing.factor` | int | DetectorConstruction | Factor to multiply cross-section by
 
-### UserActions
+UserActions
+---
 
 Because of the wide variety and flexibility of Geant4's UserActions, we have implemented a way for these various classes to all be passed along with their parameters.
 This method is extremely similar to how you create Event Processors and give them parameters.
@@ -62,7 +64,8 @@ Parameter | Type | Accessed By | Description
 --- | --- | --- | ---
 `actions` | vector of UserActions | RunManager | UserActions to plug into simulation
 
-### Generators
+Generators
+---
 
 Parameter | Type | Accessed By | Description
 --- | --- | --- | ---
