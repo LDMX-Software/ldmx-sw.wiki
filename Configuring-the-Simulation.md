@@ -2,6 +2,15 @@ This page details all of the parameters you can use to tune the simulation to be
 
 _In Development, check back shortly_
 
+### General
+
+Like any other Producer, the simulation is configured by passing parameters to it in the python configuration file.
+```python
+simulation.parameters[ "parameterKey" ] = parameterValue
+```
+The parameter keys, types, accessing locations, and descriptions are documented on this page.
+A minimal working example is (for example) displayed on [Generating Simulation Samples](https://github.com/LDMX-Software/ldmx-sw/wiki/Generating-Simulation-Samples).
+
 Parameter | Type | Accessed By | Description
 --- | --- | --- | ---
 `detectorPath` | string | Simulator | Full path to detector gdml description
@@ -28,6 +37,23 @@ Parameter | Type | Accessed By | Description
 `biasing.factor` | int | DetectorConstruction | Factor to multiply cross-section by
 
 ### UserActions
+
+Because of the wide variety and flexibility of Geant4's UserActions, we have implemented a way for these various classes to all be passed along with their parameters.
+This method is extremely similar to how you create Event Processors and give them parameters.
+The best way to illustrate how to use one is with an example:
+```python
+# First create the UserAction using the simcfg module
+from LDMX.SimApplication import simcfg
+target_brem_filter = simcfg.UserAction("targetBrem", "ldmx::TargetBremFilter")
+# Set the parameters that the UserAction uses
+target_brem_filter.parameters['volume'] = 'target_PV' # volume to look inside of
+target_brem_filter.parameters['recoilEnergyThreshold'] = 1500. #MeV - maximum recoil electron energy
+target_brem_filter.parameters['bremEnergyThreshold'] = 2500. #MeV - minimum brem energy
+# Then give the UserAction to the simulation so that it knows to use it
+simulation.parameters['actions'].append( target_brem_filter )
+```
+
+The details of how each UserAction works and what parameters are used are (read: should be) documented within each of those classes. Hopefully, we will get around to documenting the UserActions and how to use them.
 
 Parameter | Type | Accessed By | Description
 --- | --- | --- | ---
