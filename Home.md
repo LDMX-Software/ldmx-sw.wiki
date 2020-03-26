@@ -10,6 +10,7 @@ _Note: We are in the middle of a large transition to ldmx-sw v2.0, so a lot of t
 * [Generating Simulation Samples](https://github.com/LDMX-Software/ldmx-sw/wiki/Generating-Simulation-Samples)
 
 ## More Detail
+* [Configuring the Simulation](https://github.com/LDMX-Software/ldmx-sw/wiki/Configuring-the-Simulation)
 * [Contributing to ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Contributing-to-ldmx-sw)
 * [Unit Testing in ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Unit-Testing-in-ldmx-sw)
 * [Particle Generators](https://github.com/LDMX-Software/ldmx-sw/wiki/Particle-Generators)
