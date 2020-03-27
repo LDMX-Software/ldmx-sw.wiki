@@ -43,34 +43,50 @@ The hope is to remove any need for Geant4-style messengers inside of ldmx-sw, bu
 Here is a simple configuration file that should generate a sample of 10 events without any biasing or signal and reconstructs the ECal and HCal hits. Make sure to sym-link the detector gdml files and the magnetic field map dat file to your current directory before running `ldmx-app simpleSim.py`.
 ```python
 #simpleSim.py
+
+# need the configuration python module
 from LDMX.Framework import ldmxcfg
 
+# Create the necessary process object (call this pass "sim")
 p = ldmxcfg.Process( "sim" )
 
-p.libraries.append( "libEventProc.so" ) #to load hcalDigis
-p.libraries.append( "libEcal.so" ) #to load Ecal processors
-p.libraries.append( "libSimApplication.so" ) #to load the Simulator
+# Define necessary libraries that need to be loaded for these processors
+p.libraries = [
+    "libEventProc.so", #to load hcalDigis
+    "libEcal.so", #to load Ecal processors
+    "libSimApplication.so" #to load the Simulator
+]
 
+# import a template simulator and change some of its parameters
 from LDMX.SimApplication.basicOneElectron import basicOneElectron
 basicOneElectron.parameters[ "detector"  ] = "detector.gdml"
 basicOneElectron.parameters[ "runNumber" ] = 1
 
+# import template reconstruction processors
 from LDMX.Ecal.ecalDigis import ecalDigis
 from LDMX.Ecal.ecalRecon import ecalRecon
-
 from LDMX.EventProc.hcalDigis import hcalDigis
 
+# tell the process what sequence to do the processors in
 p.sequence = [
     basicOneElectron,
     ecalDigis, ecalRecon
     hcalDigis
 ]
 
+# During production (simulation), maxEvents is used as the number
+# of events to simulate.
+# Other times (like when analyzing a file), maxEvents is used as
+# a cutoff to prevent ldmx-app from running over the entire file.
 p.maxEvents = 10
 
+# how frequently should the process print messages to the screen?
 p.logFrequency = 1
 
+# give name of output file
 p.outputFiles = [ "output.root" ]
 
+# print process object to make sure configuration is correct
+# at beginning of run
 p.printMe()
 ```
