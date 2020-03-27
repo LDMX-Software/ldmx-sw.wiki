@@ -47,20 +47,22 @@ from LDMX.Framework import ldmxcfg
 
 p = ldmxcfg.Process( "sim" )
 
-p.libraries.append( "libEventProc.so" )
-p.libraries.append( "libSimApplication.so" )
+p.libraries.append( "libEventProc.so" ) #to load hcalDigis
+p.libraries.append( "libEcal.so" ) #to load Ecal processors
+p.libraries.append( "libSimApplication.so" ) #to load the Simulator
 
 from LDMX.SimApplication.basicOneElectron import basicOneElectron
 basicOneElectron.parameters[ "detector"  ] = "detector.gdml"
 basicOneElectron.parameters[ "runNumber" ] = 1
 
-from LDMX.EventProc.ecalDigis import ecalDigis
+from LDMX.Ecal.ecalDigis import ecalDigis
+from LDMX.Ecal.ecalRecon import ecalRecon
 
 from LDMX.EventProc.hcalDigis import hcalDigis
 
 p.sequence = [
     basicOneElectron,
-    ecalDigis,
+    ecalDigis, ecalRecon
     hcalDigis
 ]
 
