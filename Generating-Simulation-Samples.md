@@ -34,9 +34,9 @@ mySimulator
 Run: `ldmx-app myConfig.py`
 
 ### More Advanced Details
-As I said earlier, you can definitely see all of the capabilities of `Simulator` by looking at the parameters that are available in `Simulator::configure`. Two parameters that I would like to point out is `preInitCommands` and `postInitCommands`. These parameters are given directly to the Geant4 UI as a string, so you can still access Geant4 directly using these commands.
+As I said earlier, you can definitely see all of the capabilities of `Simulator` by looking at the parameters that are available in the documentation (linked above). Two parameters that I would like to point out is `preInitCommands` and `postInitCommands`. These parameters are given directly to the Geant4 UI as a string, so you can still access Geant4 directly using these commands.
 
-The hope is to remove any need for Geant4-style messengers inside of ldmx-sw, but until then, you can use Geant4-style messengers through these commands.
+The hope is to remove any need for Geant4-style messengers inside of ldmx-sw, but we also don't want to re-write all of Geant4, so we provide this method for accessing the simulation library directly.
 
 ---
 ### Simple Configuration
