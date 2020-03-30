@@ -6,7 +6,13 @@ This page assumes you (the reader) already has experience with `git` and `C++` i
 
 Follow the instructions on [how to install ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Installing-ldmx-sw) to build an installation on your local computer. If you are using group resources, your group may already have an installation that you can use and you can skip this step.
 
-Make sure the installation was built and linked correctly by running `ldmx-app` without any arguments. This should return a help message describing how to use it.
+Make sure the installation was built and linked correctly by running `ldmx-test` without any arguments. This should return a message describing saying that several tests passed, for example:
+```bash
+$ ldmx-test
+===============================================================================
+All tests passed (6 assertions in 1 test case)
+
+```
 
 To  use the the SLAC installation, or your own installation at SLAC, please see [these instructions](https://github.com/LDMX-Software/ldmx-sw/wiki/Getting-Started-with-SLAC-Computing).
 
@@ -14,15 +20,15 @@ To  use the the SLAC installation, or your own installation at SLAC, please see 
 
 This is another test on your installation, but it gives you more freedom to explore `ldmx-sw`.
 
-`ldmx-app` is run by using a "python configuration file." There are several examples of config files in the `Configuration/python` directory of `ldmx-sw`. Try a few out! Open a few and read them to see what kind of arguments they require. Some of them require a file of events to input, others do not. These python config files are compiled and run as python code before being passed on to C++ to do the main processing. This is nice because you can write regular python code in these configuration files to help make configuring your run easier.
+`ldmx-app` is run by using a "python configuration file." This config file is actually executed as a python script before run parameters are extracted, so you can use python to make your job easier.
+
+### Write your first config file
 
 For the purposes of the rest of these exercises, you should have a single file of ~100 events so that it can be analyzed fairly quickly. If you want to skip to writing your own analyzers and you already have an event file, then you can skip to the next exercise.
 
-### More practice with `ldmx-app`
+Read through [Running and Configuring `ldmx-app`](https://github.com/LDMX-Software/ldmx-sw/wiki/Running-and-configuring-ldmx-app) to learn more about the python configuration scripts. The configuration script provided there gives an example of a script you could use to generate the small event file to analyze. Mess around with the parameters and look at the processors used in that script to make your sample your own and learn more!
 
-In this section, we will generate a small simulation sample and run it through several processors already build inside of ldmx-sw. This provides practice with writing a python configuration file while also testing your ldmx-sw installation for any problems.
-
-Read through [Running and Configuring `ldmx-app`](https://github.com/LDMX-Software/ldmx-sw/wiki/Running-and-configuring-ldmx-app) to learn more about the python configuration scripts. The configuration script provided there gives an example of a script you could use to generate the small event file to analyze. Feel free to mess around with the parameters and look at the processors used in that script to make your sample your own and learn more!
+There are already several processors in _ldmx-sw_ that have a template python module that you can import into your config. Most processors that have this sort of template but it in their module's `python` directory.
 
 ## 2. Analyze a sample using `ldmx-app`
 
@@ -46,6 +52,9 @@ A more specific exercise is given below.
 2. Make sure your new processor can be added to the processing sequence by having it print "Hello World" to the screen for each event. You will need to add your new processor to a python configuration file (like you used above) and have the processor in the sequence provided to the ldmx process.
 3. Look at `DummyAnalyzer` to see how to list all of the products in each of your events. Get your analyzer to print out the PDG IDs of all of the simulated particles for each of the events in your sample.
 4. Now that you have the collection of simulated particles in your analyzer, have your analyzer fill a histogram of the transverse momentum of each of the simulated particles. The `DummyAnalyzer` also fills a simple histogram, but it does not use the collection of simulated particles.
+
+---
+The rest of these exercises are much more code-heavy. If you are not developing for _ldmx-sw_, you can take a break from these exercises now and start writing your own physics analyses using what you have learned.
 
 ## 3. Construct a Producer using a pre-defined event object
 
