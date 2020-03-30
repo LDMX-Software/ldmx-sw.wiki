@@ -145,9 +145,9 @@ cmake -DCMAKE_INSTALL_PREFIX=../install -DXercesC_DIR=<path-to-xerces-c-install>
 
 After the `cmake` step exits without any errors, you can build and install `ldmx-sw` with the following command
 ```bash
-cmake --build . --target install
+cmake --build . --target install -- -j$(( $(nproc) > 2 ? $(nproc) : 2))
 ```
-Now you have an installation of *ldmx-sw* in the *ldmx-sw-install* directory.
+Now you have an installation of *ldmx-sw* in the *ldmx-sw-install* directory. _Note:_ The nonsense after the double dash `--` is just there to calculate how many processors your computer has. You can just leave everything after and including the double dash or you can change the number after `-j` to the number of processors you want to allow the build to use.
 
 ## Setting Up the Environment 
 
