@@ -142,10 +142,6 @@ But not all of our dependencies have a setup script, so you do need to provide s
 ```bash
 cmake -DCMAKE_INSTALL_PREFIX=../install -DXercesC_DIR=<path-to-xerces-c-install> ../
 ```
-For a customization example, if your computer has a python3 version installed, you will need to use the custom python parameters in cmake. These parameters go before the final `../` in the `cmake` command above.
-```bash
--DPYTHON_EXECUTABLE=`which python` -DPYTHON_INCLUDE_DIR=${PYTHONHOME}/include/python2.7 -DPYTHON_LIBRARY=${PYTHONHOME}/lib/libpython2.7.so
-```
 
 After the `cmake` step exits without any errors, you can build and install `ldmx-sw` with the following command
 ```bash
