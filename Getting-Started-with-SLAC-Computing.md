@@ -63,6 +63,6 @@ source <path-to-my-env-script>/ldmx-env.sh
 
 6. The environment script I wrote has a function that does the cmake step, so (in the build directory) run `ldmxcmake` to do the configuration step.
 
-7. Then (still in the build directory), run `cmake --build . --target install -- -j$(( $(nproc) > 4 ? 4 : $(nproc)))` to build and install ldmx-sw. If the build/install steps exit cleanly, your developments are installed at `$LDMX_INSTALL_PREFIX` and you can run them using the programs in that directory. The install prefix is by default `$LDMXBASE/ldmx-sw/install`. _Note:_ The nonsense following the double dash `--` is just there to calculate how many processors this build can use. On more SLAC computers, you can just use 4 processors to do a build this short.
+7. Then (still in the build directory), run `cmake --build . --target install -- -j4` to build and install ldmx-sw. If the build/install steps exit cleanly, your developments are installed at `$LDMX_INSTALL_PREFIX` and you can run them using the programs in that directory. The install prefix is by default `$LDMXBASE/ldmx-sw/install`.
 
 8. Now you can edit ldmx-sw or simply use the install with the [kickstart repository](https://github.com/LDMX-Software/ldmx-analysis) to start doing physics!
