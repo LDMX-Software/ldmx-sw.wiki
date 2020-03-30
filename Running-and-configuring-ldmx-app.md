@@ -48,28 +48,20 @@ from LDMX.EventProc.hcalDigis import hcalDigis
 hcalDigis.parameters["meanNoise"] = 1.5
     
 # load a simulator template to generate the simulated events
-from LDMX.SimApplication.basicOneElectron import basicOneElectron
-basicOneElectron.parameters[ "detector" ] = "detector.gdml" #need to provide path to detector description
-basicOneElectron.parameters[ "runNumber" ] = 1 #need to provide a number identifying this sim run
+from LDMX.SimApplication.examples import basicOneElectron
         
 # set the maximum number of events to process
 p.maxEvents=1000
 
 # Define the sequence of event processors to be run
-p.sequence=[ basicOneElectron , hcalDigis , ecalDigis , ecalRecon ]
+p.sequence=[ basicOneElectron() , hcalDigis , ecalDigis , ecalRecon ]
 
 # Provide the list of output files to produce
 #   When using the simulator to produce events, only one output file is necessary
 p.outputFiles=["ldmx_basicOneElectron_events.root"]
 
 # Utility function to interpret and print out the configuration to the screen
-p.printMe()
-```
-
-In order for the above python configuration to run properly, you will need to soft-link the detector description and magnetic field map to your current working directory.
-```bash
-ln -s <path-to-ldmx-sw-install>/data/fieldmap/Bmap* .
-ln -s <path-to-ldmx-sw>/Detectors/data/ldmx-det-full-v12-fieldmap-magnet/* .
+print p
 ```
 
 ## The Process Object
