@@ -8,25 +8,18 @@ The model is written to take in LHE files that have A' vertices (like the old si
 
 The four parameters are detailed below.
 
-### APrimeMass
-
-**required**
-
-This is the mass of the A' in MeV. It _must_ match the mass of the A' that the LHE files were generated with.
-
-### darkbrem.madGraphFilePath
-
-**required**
-
-Path to the LHE file that contains the e-->e-A' vertices.
-
-### darkbrem.globalxsecfactor
-
-Global factor to increase the dark brem cross section by. The default for this optional variable is set to `1.`.
-
-### darkbrem.method
-
-The method of how the model should interpret the imported vertices. There are three options:
+- APrimeMass
+  - **required**
+  - This is the mass of the A' in MeV. It _must_ match the mass of the A' that the LHE files were generated with.
+- darkbrem.madGraphFilePath
+  - **required**
+  - Path to the LHE file that contains the e-->e-A' vertices.
+- darkbrem.globalxsecfactor
+  - Global factor to increase the dark brem cross section by.
+  - The default for this optional variable is set to `1.`.
+- darkbrem.method
+  - The method of how the model should interpret the imported vertices.
+  - There are three options:
 
 Method | Int to Pass | Default? | Description
 --- | --- | --- | ---
