@@ -55,7 +55,7 @@ Parameter | Type | Accessed By | Description
 `darkbrem.method` | int | APrimePhysics | decision on how to interpret the LHE vertices
 `darkbrem.globalxsecfactor` | double | APrimePhysics | scaling number to multiply the cross section for the dark brem everywhere
 
-A more full description of the Dark Brem process and how these parameters affect its abilities is described here: _NOT WRITTEN YET_.
+A more full description of the Dark Brem process and how these parameters affect its abilities is described [on its own page](https://github.com/LDMX-Software/ldmx-sw/wiki/Dark-Brem-(Signal)-Process).
 
 UserActions
 ---
