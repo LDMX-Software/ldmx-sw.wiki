@@ -31,7 +31,7 @@ Each of these methods have their own positives and negatives.
 
 Method | Positives | Negatives
 --- | --- | ---
-ForwardOnly | Always forward (into detector) and keeps angular distribution close to actual distribution | Distorts the energy distribution as the electron gets further from the energy input into the LHE
+ForwardOnly | Always forward (into detector) and keeps angular distribution close to actual (LHE) distribution | Distorts the energy distribution as the electron gets further from the energy input into the LHE
 CMScaling | Does not distort the energy distribution as much | May lose electrons (and A') to backwards scattering
 Undefined | Mimics old simulation style, but allows Geant4 to have other processes go before the dark brem | Does not attempt to scale to the actual electron energy
 
