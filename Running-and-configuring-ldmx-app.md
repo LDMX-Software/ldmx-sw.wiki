@@ -48,6 +48,8 @@ from LDMX.EventProc.hcalDigis import hcalDigis
 hcalDigis.parameters["meanNoise"] = 1.5
     
 # load a simulator template to generate the simulated events
+#    Note: basicOneElectron is actually a function without any arguments
+#    that returns a processor, so you will need to put parentheses after it
 from LDMX.SimApplication.examples import basicOneElectron
         
 # set the maximum number of events to process
