@@ -3,7 +3,7 @@
 2. Able to `ssh` to SLAC machines from your local machine
   --> cent7[a..q].slac.stanford.edu
 3. Given write access to the ldmx group directory at `/nfs/slac/g/ldmx`
-   - This access can usually be given by Omar Moreno or Tim Nelson
+   - This access can usually be given by Omar Moreno
 
 ### First Connection:
 1. Go to LDMX group area: `cd /nfs/slac/g/ldmx`
@@ -30,7 +30,7 @@ alias ldmxstable='source scl_source enable devtoolset-8; source /nfs/slac/g/ldmx
 ```
 Then you can setup the ldmx environment by just running `ldmxstable`.
 
-### Developing for ldmx-sw:
+### 
 0. This recipe currently only works for centos7 machines at SLAC.
 
 1. Clone the ldmx-sw git repository into your personal directory (either your home directory or the one you made in the ldmx group area). This requires you to have already [set-up a git configuration file](https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration). 
