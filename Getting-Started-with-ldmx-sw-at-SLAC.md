@@ -33,7 +33,7 @@ Put the following into your `.bash_profile` so that it is easier to setup the ld
 ```bash
 alias ldmxstable='source scl_source enable devtoolset-8; source /nfs/slac/g/ldmx/software/setup_gcc8.3.1_cos7.sh'
 ```
-Then you can setup the ldmx environment by just running `ldmxstable`.
+Then you can setup the ldmx environment by just running `ldmxstable`. This "stable" environment uses the group installation of ldmx-sw, so it is helpful for running longer jobs.
 
 ### Building `ldmx-sw`
 
