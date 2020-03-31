@@ -2,13 +2,6 @@ The following is a summary of the getting started guide found at https://tinyurl
 
 Note: The recipe that follows only works on the centos 7 machines.
 
-### Pre-Requisites:
-1. Have a SLAC Computing Account.
-2. Able to `ssh` to SLAC machines from your local machine
-  --> cent7[a..q].slac.stanford.edu
-3. Given write access to the ldmx group directory at `/nfs/slac/g/ldmx`
-   - This access can usually be given by Omar Moreno
-
 ### Setting Up the Environment
 
 Begin by login into one of the centos7 public login hosts as follows
