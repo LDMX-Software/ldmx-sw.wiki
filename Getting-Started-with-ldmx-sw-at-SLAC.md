@@ -18,7 +18,7 @@ The development environment can be setup by issuing the following command
 cd /nfs/slac/g/ldmx/users/$USER
 scl enable devtoolset-8 bash  
 cp /nfs/slac/g/ldmx/software/local_setup_gcc8.3.1_cos7.sh .
-source /nfs/slac/g/ldmx/users/$USER/local_setup.sh
+source /nfs/slac/g/ldmx/users/$USER/local_setup_gcc8.3.1_cos7.sh
 ```
 #### Bonus Tip:
 
