@@ -147,6 +147,18 @@ pip install xgboost
 ```
 Other methods can be found on [xgboost's documentation](https://xgboost.readthedocs.io/en/latest/build.html).
 
+### spdlog (optional)
+[spdlog](https://github.com/gabime/spdlog) is the logging library that we use. You can build and install it with the following commands.
+```bash
+git clone https://github.com/gabime/spdlog.git #copy source code
+cd spdlog && mkdir build && cd build #make and enter a build directory
+#the position independent code option is important to work with ldmx-sw
+cmake -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_POSITION_INDEPENDENT_CODE=ON ..
+make -j$(( $(nproc) < 4 ? $(nproc) : 4 )) #build with multiple processors
+make install #install to CMAKE_INSTALL_PREFIX
+```
+
+
 # Building ldmx-sw
 
 Now that Geant4 and ROOT are installed with GDML support, you should be able to compile the LDMX software framework. We have finally made it!
