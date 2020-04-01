@@ -60,7 +60,7 @@ p.libraries = [
 ]
 
 # import a template simulator and change some of its parameters
-from LDMX.SimApplication.examples import basicOneElectron
+from LDMX.SimApplication import basicOneElectron
 
 # import template reconstruction processors
 from LDMX.Ecal.ecalDigis import ecalDigis
@@ -69,8 +69,8 @@ from LDMX.EventProc.hcalDigis import hcalDigis
 
 # tell the process what sequence to do the processors in
 p.sequence = [
-    basicOneElectron(),
-    ecalDigis, ecalRecon
+    basicOneElectron,
+    ecalDigis, ecalRecon,
     hcalDigis
 ]
 
