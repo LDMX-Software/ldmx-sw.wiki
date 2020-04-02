@@ -19,7 +19,7 @@ _Note: We are in the middle of a large transition to ldmx-sw v2.0, so a lot of t
 * [Dark Brem (Signal) Process](https://github.com/LDMX-Software/ldmx-sw/wiki/Dark-Brem-(Signal)-Process)
 
 ## SLAC Specific
-* [Getting Started at SLAC](https://github.com/LDMX-Software/ldmx-sw/wiki/Getting-Started-with-SLAC-Computing)
+* [Getting Started at SLAC](https://github.com/LDMX-Software/ldmx-sw/wiki/Getting-Started-with-ldmx-sw-at-SLAC)
 
 ---
 ## ldmx-sw v1.7.0 and older
