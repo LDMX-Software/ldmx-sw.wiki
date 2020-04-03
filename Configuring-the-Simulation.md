@@ -1,7 +1,5 @@
 This page details all of the parameters you can use to tune the simulation to behave how you want it to.
 
-_Note: This documentation refers to features in PR #669._
-
 General
 ---
 
