@@ -163,20 +163,18 @@ Parameter | Type | Accessed By | Description
 This generator is the "General Particle Source". It is implemented in Geant4, and has too many parameters to copy over into our framework. This means you will pass the GPS commands as strings that will be given to Geant4.
 Create one with:
 ```python
-from LDMX.SimApplication import generators
 myGPS = generators.gps( "myGPS" )
 # set initCommands
 ```
 
 Parameter | Type | Accessed By | Description
 --- | --- | --- | ---
-`particle` | vector of strings | GeneralParticleSource | List of Geant4 commands to configure the General Particle Source
+`initCommands` | vector of strings | GeneralParticleSource | List of Geant4 commands to configure the General Particle Source
 
 #### Multiple Particle Gun
 
 This generator can generate multiple copies of the same primary particle with the same kinematics. The number of primaries it generates can also be Poisson distributed. Create one with:
 ```python
-from LDMX.SimApplication import generators
 myMPG = generators.mpg( "myMPG" )
 # set the parameters
 ```
@@ -193,3 +191,5 @@ Parameter | Type | AccessedBy | Description
 #### stdhep
 
 _Not implemented._
+
+Planned implementation for ldmx-sw v2.1 on [Issue #615](https://github.com/LDMX-Software/ldmx-sw/issues/615).
