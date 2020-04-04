@@ -4,11 +4,12 @@
 
 Currently, the ldmx-sw custom development operating system is stored on [Tom's homepage](http://homepages.spa.umn.edu/~eichl008/ldmx-dev-vm/) (hopefully this is temporary!). You can go there and click on the files to download them, or you could use `wget`:
 ```bash
-wget --no-parent http://homepages.spa.umn.edu/~eichl008/ldmx-dev-vm/ldmx-dev-xubuntu-18.04.0-2020.02.13-desktop-amd64.{iso,md5}
+wget --no-parent http://homepages.spa.umn.edu/~eichl008/ldmx-dev-vm/ldmx-dev.{iso,md5}
 ```
 No matter how you download the `iso` image, you should check that the download completed correctly:
 ```bash
-md5sum --check ldmx-dev-xubuntu-18.40.0-2020.02.13-desktop-amd64.md5
+# make sure ldmx-dev.iso is in this directory too
+md5sum --check ldmx-dev.md5
 ```
 Now you can either install this `iso` on a computer you have or use it as the file to run a virtual machine with. Either way, after you start up this OS, you should try the following commands to compile and build ldmx-sw.
 ```bash
