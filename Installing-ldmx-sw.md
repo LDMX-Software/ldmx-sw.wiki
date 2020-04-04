@@ -13,7 +13,7 @@ md5sum --check ldmx-dev.md5
 ```
 Now you can either install this `iso` on a computer you have or use it as the file to run a virtual machine with. Either way, after you start up this OS, you should try the following commands to compile and build ldmx-sw.
 ```bash
-git clone https://github.com/LDMX-Software/ldmx-sw.git #get ldmx-sw from githug
+git clone --recursive https://github.com/LDMX-Software/ldmx-sw.git #get ldmx-sw from githug
 cd ldmx-sw
 mkdir build
 cd build
