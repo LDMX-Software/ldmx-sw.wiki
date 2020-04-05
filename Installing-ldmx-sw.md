@@ -20,7 +20,8 @@ cd build
 cmake -DCMAKE_INSTALL_PREFIX=../install/ ../
 make install
 ```
-Again, this method of using ldmx-sw is still in development, so you may run into lots of issues. Whether or not you solve any issues you run into, _please_ send the issue, your build system (i.e. virtual machine manager like VirtualBox), and (if you solved it) how you solved it to [Tom Eichlersmith](mailto:eichl008@umn.edu).
+Again, this method of using ldmx-sw is still in development, so you may run into lots of issues. Whether or not you solve any issues you run into, _please_ send the issue, your build system (i.e. virtual machine manager like VirtualBox), and (if you solved it) how you solved it to [Tom Eichlersmith](mailto:eichl008@umn.edu). It has been tested on the following build systems successfully.
+- Bare metal (i.e. installed as primary OS on an HP laptop) (Tom E)
 
 > If you try this and get frustrated, feel free to abandon this method and continue to the (more manual) method below.
 
