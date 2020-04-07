@@ -22,6 +22,10 @@ _Note: We are in the middle of a large transition to ldmx-sw v2.0, so a lot of t
 * [Getting Started at SLAC](https://github.com/LDMX-Software/ldmx-sw/wiki/Getting-Started-with-ldmx-sw-at-SLAC)
 
 ---
+## Not on master yet
+* [Logging](https://github.com/LDMX-Software/ldmx-sw/wiki/Logging)
+
+---
 ## ldmx-sw v1.7.0 and older
 * [Batch System at SLAC](https://github.com/LDMX-Software/ldmx-sw/wiki/Batch-System-at-SLAC)
 * [Particle Generators](https://github.com/LDMX-Software/ldmx-sw/wiki/Particle-Generators)
