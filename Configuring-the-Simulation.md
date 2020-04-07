@@ -18,7 +18,6 @@ Parameter | Type | Accessed By | Description
 `verbosity` | int | Simulator | Integer flag describing how verbose to be
 `scoringPlanes` | string | RunManager | Full path to scoring plane gdml description
 `randomSeeds` | vector of ints | Simulator | Lists random seeds to pass to Geant4
-`loggingPrefix` | string | Simulator | Prefix to attach to beginning of Geant4 logs
 `preInitCommands` | vector of strings | Simulator | Geant4 commands to run before the run is initialized
 `postInitCommands` | vector of strings | Simulator | Geant4 commands to run after the run is initialized
 `enableHitContribs` | bool | RootPersistencyManager | Should the simulation allow for the different contributors to an ECal hit be stored?
