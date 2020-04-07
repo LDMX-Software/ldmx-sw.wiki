@@ -62,21 +62,49 @@ This method is extremely similar to how you create Event Processors and give the
 The best way to illustrate how to use one is with an example:
 ```python
 # First create the UserAction using the simcfg module
-from LDMX.SimApplication import simcfg
-target_brem_filter = simcfg.UserAction("targetBrem", "ldmx::TargetBremFilter")
+from LDMX.Biasing import event_filters
+target_brem_filter = event_filters.targetBremFilter() #import template
 # Set the parameters that the UserAction uses
-target_brem_filter.parameters['volume'] = 'target_PV' # volume to look inside of
+# the template provides reasonable defaults, but you can change them
 target_brem_filter.parameters['recoilEnergyThreshold'] = 1500. #MeV - maximum recoil electron energy
 target_brem_filter.parameters['bremEnergyThreshold'] = 2500. #MeV - minimum brem energy
 # Then give the UserAction to the simulation so that it knows to use it
 simulation.parameters['actions'].append( target_brem_filter )
 ```
-
-The details of how each UserAction works and what parameters are used are (read: should be) documented within each of those classes. Hopefully, we will get around to documenting the UserActions and how to use them.
+No matter the UserAction, the last line above is how you tell the simulation to use it.
 
 Parameter | Type | Accessed By | Description
 --- | --- | --- | ---
 `actions` | vector of UserActions | RunManager | UserActions to plug into simulation
+
+The details of how each UserAction works and what parameters are used are (read: should be) documented within each of those classes. Hopefully, we will get around to documenting the UserActions and how to use them. Right now, we have a list of UserActions that have their own template. They are separated into two groups.
+
+### Event Filters
+
+These UserActions abort the event if certain criteria aren't met; thus they filter out unwanted events from the simulation sample.
+
+Access with: `from LDMX.Biasing import event_filters`
+
+Function | Description
+---|---
+`targetBremFilter()` | Only keeps events with a "hard-enough" brem in the target (hard-enough defined by the parameters)
+`ecalPNFilter()` | Only keeps events if a PN interaction happens in the ECal
+`targetENFilter()` | Only keeps events if a EN interaction happens in the Target
+`targetPNFilter()` | Only keeps events if a PN interaction happens in the target
+`targetDarkFilter()` | Only keeps events if a dark brem happens in the target
+
+### Track Filters
+
+These UserActions look for tracks (what Geant4 call's individual particles) in Geant4 that match certain conditions and tell Geant4 (and our simulation) to save them in the output SimParticles collection.
+
+Access with: `from LDMX.Biasing import event_filters`
+
+Function | Description
+---|---
+`keepPNTracks()` | Keep tracks produced by the PN interaction
+`keepENTracks()` | Keep tracks produced by the EN interaction
+`keepDarkTracks()` | Keep tracks produced by a dark brem
+
 
 Generators
 ---
