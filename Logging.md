@@ -19,7 +19,7 @@ Level | Description
 `error`| Something _really_ wrong happened and the user needs to know that something needs to change
 `fatal`| Reserved for run-ending exceptions
 
-This is really all you need for an `EventProcessor`. Outside of processors, you just need one more detail to get logging to work (below).
+This is really all you need for an `EventProcessor`. Notice that the logger _does not_ need a new line character at the end of the line. The logger automatically makes a new line after each message.
 
 ## More Detail: Logging Outside Processors
 
