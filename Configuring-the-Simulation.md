@@ -85,13 +85,13 @@ These UserActions abort the event if certain criteria aren't met; thus they filt
 
 Access with: `from LDMX.Biasing import event_filters`
 
-Function | Description
+Filter | Requirement on Event
 ---|---
-`targetBremFilter()` | Only keeps events with a "hard-enough" brem in the target (hard-enough defined by the parameters)
-`ecalPNFilter()` | Only keeps events if a PN interaction happens in the ECal
-`targetENFilter()` | Only keeps events if a EN interaction happens in the Target
-`targetPNFilter()` | Only keeps events if a PN interaction happens in the target
-`targetDarkFilter()` | Only keeps events if a dark brem happens in the target
+`targetBremFilter()` | "hard-enough" brem in the target (hard-enough defined by the parameters)
+`ecalPNFilter()` | PN interaction happens in the ECal
+`targetENFilter()` | EN interaction happens in the Target
+`targetPNFilter()` | PN interaction happens in the target
+`targetDarkFilter()` | dark brem happens in the target
 
 ### Track Filters
 
@@ -99,11 +99,11 @@ These UserActions look for tracks (what Geant4 call's individual particles) in G
 
 Access with: `from LDMX.Biasing import event_filters`
 
-Function | Description
+Filter | Keeps all tracks...
 ---|---
-`keepPNTracks()` | Keep tracks produced by the PN interaction
-`keepENTracks()` | Keep tracks produced by the EN interaction
-`keepDarkTracks()` | Keep tracks produced by a dark brem
+`keepPNTracks()` | produced by the PN interaction
+`keepENTracks()` | produced by the EN interaction
+`keepDarkTracks()` | produced by a dark brem
 
 
 Generators
