@@ -35,6 +35,43 @@ p.outputFiles = [ "mySimulatorOutput.root" ]
 
 Run: `ldmx-app myConfig.py`
 
+### Other Available Templates
+There are a lot of commonly used aspects of the simulation, so we have incorporated these common "templates" into the python interface for the simulation. This section is focused on listing these available templates and how to access them.
+
+#### Examples
+Access with: `from LDMX.SimApplication import examples`.
+
+This module contains a simulator for each generator. It is mainly there to give you an example of the python code you can use to configure your own simulation and for you to test that a certain generator is working in your ldmx-sw install. The functions available are
+
+Function | Description
+---|---
+`basicOneElectron()` | Single 4GeV electron fired from upstream of target
+`lheExample(file)` | Use the input LHE file to generate primary vertices
+`gpsExample()` | Linear energy-distributed electrons fired from uniform-distributed plane
+`multiExample()` | Poisson-distributed 4GeV electrons fired from target
+
+#### Generators
+Access with: `from LDMX.SimApplication import generators`.
+
+This module contains functions that produce each of the generators. You should _always_ use these helper functions because sometimes the underlying naming conventions may change in future developments. More detail about the generators is in the Generators section of [Configuring the Simulation](https://github.com/LDMX-Software/ldmx-sw/wiki/Configuring-the-Simulation).
+
+#### Biased Simulations
+Several simulations with biased processes have been used frequently in the past, so we have written templates for using simulations with reasonably-defined defaults.
+
+**Processes in ECal**
+Access with: `from LDMX.Biasing import ecal`.
+
+**Processes in Target**
+Access with: `from LDMX.Biasing import target`.
+
+Both `ecal` and `target` modules have three functions that allow you to choose which process is biased in that volume.
+
+Function | Description
+---|---
+`photonNuclear()` | PN process biased up and filtered for in (ecal or target)
+`electronNuclear()` | EN process biased up and filtered for in (ecal or target)
+`darkBrem(massAPrime,lheFile)` | Sets A' mass to massAPrime (in MeV) and uses the input LHE file as vertices for the dark brem simulation [more detail here](https://github.com/LDMX-Software/ldmx-sw/wiki/Dark-Brem-(Signal)-Process)
+
 ### More Advanced Details
 As I said earlier, you can definitely see all of the capabilities of `Simulator` by looking at the parameters that are available in the documentation (linked above). Two parameters that I would like to point out is `preInitCommands` and `postInitCommands`. These parameters are given directly to the Geant4 UI as a string, so you can still access Geant4 directly using these commands.
 
