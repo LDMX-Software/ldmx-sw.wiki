@@ -2,7 +2,7 @@ The following is a summary of the getting started slide deck found at https://ti
 
 Note: The recipe that follows only works on the centos 7 machines.
 
-### Setting Up the Environment
+### Logging in & basic setup
 
 Begin by login into one of the centos7 public login hosts as follows
 ```bash
@@ -13,6 +13,32 @@ Once logged in, create your own directory within the `users` in the LDMX group a
 cd /nfs/slac/g/ldmx/users/
 mkdir $USER
 ```
+
+### Setting Up the Environment to use the group installation
+NB this section is under construction
+
+The group installation can be setup by using issuing the following commands:
+
+```bash
+cd /nfs/slac/g/ldmx/users/$USER
+scl enable devtoolset-8 bash  
+cp /nfs/slac/g/ldmx/software/setup_gcc8.3.1_cos7.sh .
+source /nfs/slac/g/ldmx/users/$USER/setup_gcc8.3.1_cos7.sh
+```
+
+You can test that the installation is correctly setup by running
+```
+ldmx-test 
+```
+And you should see the following if the paths are successfully set: 
+```
+===============================================================================
+All tests passed (6 assertions in 1 test case)
+```
+
+### Setting Up the Environment for local development
+
+
 The development environment can be setup by issuing the following command
 ```bash
 cd /nfs/slac/g/ldmx/users/$USER
