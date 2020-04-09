@@ -14,7 +14,7 @@ All tests passed (6 assertions in 1 test case)
 
 ```
 
-To  use the the SLAC installation, or your own installation at SLAC, please see [these instructions](https://github.com/LDMX-Software/ldmx-sw/wiki/Getting-Started-with-SLAC-Computing).
+To  use the the SLAC installation, or your own installation at SLAC, please see [these instructions](https://github.com/LDMX-Software/ldmx-sw/wiki/Getting-Started-with-ldmx-sw-at-SLAC).
 
 ## 1. Practice using `ldmx-app`
 
