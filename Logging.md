@@ -13,13 +13,13 @@ In order to save time and lines of code, we have defined a macro that can be use
 ldmx_log(info) << My message goes here;
 ```
 `info` is the severity level of this message. A severity level can be any of the following:
-Level | Description
---- | ---
-`debug` | Extra-detailed information that you would want if you were suspicious that things were running correctly
-`info` | Helpful comments for checking operations
-`warn` | Something wrong happened but its not too bad
-`error`| Something _really_ wrong happened and the user needs to know that something needs to change
-`fatal`| Reserved for run-ending exceptions
+Level | Description | Example
+--- | --- | ---
+`debug` | Extra-detailed information that you would want if you were suspicious that things were running correctly | Whether a sensitive detector is skipping a hit or not
+`info` | Helpful comments for checking operations | What processes are enabled in Geant4
+`warn` | Something wrong happened but its not too bad | REGEX mismatch in GDML parsing
+`error`| Something _really_ wrong happened and the user needs to know that something needs to change | Extra information before an `EXCEPTION_RAISE` calls
+`fatal`| Reserved for run-ending exceptions | Message from catches of `Exception`.
 
 This is really all you need for an `EventProcessor`. Notice that the logger _does not_ need a new line character at the end of the line. The logger automatically makes a new line after each message.
 
