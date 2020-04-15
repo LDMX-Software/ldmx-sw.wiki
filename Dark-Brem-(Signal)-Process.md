@@ -11,7 +11,7 @@ The four parameters are detailed below.
 - darkbrem.madGraphFilePath
   - **required**
   - Path to the LHE file that contains the e-->e-A' vertices.
-  - Example: `simulation.parameters[ "darkbrem.madGraphFilePath" ] = myVertices.lhe`
+  - Example: `simulation.parameters[ "darkbrem.madgraphfilepath" ] = myVertices.lhe`
 - darkbrem.globalxsecfactor
   - Global factor to increase the dark brem cross section by.
   - The default for this optional variable is set to `1.`.
