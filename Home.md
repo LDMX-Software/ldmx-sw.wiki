@@ -13,7 +13,6 @@ _Note: We are in the middle of a large transition to ldmx-sw v2.0, so a lot of t
 * [Configuring the Simulation](https://github.com/LDMX-Software/ldmx-sw/wiki/Configuring-the-Simulation)
 * [Contributing to ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Contributing-to-ldmx-sw)
 * [Unit Testing in ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Unit-Testing-in-ldmx-sw)
-* [Particle Generators](https://github.com/LDMX-Software/ldmx-sw/wiki/Particle-Generators)
 * [Creating a new Event Bus Passenger](https://github.com/LDMX-Software/ldmx-sw/wiki/Creating-a-new-Event-Bus-Object)
 * [Adding a new class to the ROOT Dictionary](https://github.com/LDMX-Software/ldmx-sw/wiki/Adding-a-new-class-to-the-ldmx-framework-ROOT-dictionary)
 * [Dark Brem (Signal) Process](https://github.com/LDMX-Software/ldmx-sw/wiki/Dark-Brem-(Signal)-Process)
