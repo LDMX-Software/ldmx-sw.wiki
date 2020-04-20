@@ -59,13 +59,13 @@ Then you can setup the ldmx environment by just running `ldmxstable`. This "stab
 Clone the ldmx-sw git repository into your personal directory 
 
 ```bash 
-git clone git@github.com:LDMX-Software/ldmx-sw.git`
+git clone git@github.com:LDMX-Software/ldmx-sw.git
 ```
 
 or
 
 ```bash 
-`git clone https://github.com/LDMX-Software/ldmx-sw.git`
+git clone https://github.com/LDMX-Software/ldmx-sw.git
 ```
 
 This requires you to have already [set-up a git configuration file](https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration). 
