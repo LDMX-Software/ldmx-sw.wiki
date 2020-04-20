@@ -132,7 +132,10 @@ Firstly, python has a very easy-to-use [argument parsing library](https://docs.p
 
 Secondly, python has good libraries for working with your operating system: `os` and `sys`. These libraries can mainly be used to work with getting paths to files which is helpful for running over all the files in a given directory:
 ```python
-p.inputFiles = [f for f in os.listdir(myDirectory) if os.path.isfile(os.path.join(mypath, f))]
+p.inputFiles = [
+    os.path.join(myDirectory, f) 
+    for f in os.listdir(myDirectory) if os.path.isfile(os.path.join(myDirectory, f))
+]
 ```
 or formatting the output file name to correspond to the input with some prefix or suffix:
 ```python
