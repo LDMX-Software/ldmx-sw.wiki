@@ -10,14 +10,14 @@ mySimulator = ldmxcfg.Producer( "mySimulator" , "ldmx::Simulator" ) #create the 
 You can write your own detector description in the gdml format (if you want), but ldmx-sw already comes with several versions of the LDMX detector description. These versions are installed with it and can be accessed with some python (+ cmake!) magic:
 ```python
 from LDMX.Detectors.makePath import *
-mySimulator.parameters[ "detector" ] = makeDetectorPath( "ldmx-det-full-v12-fieldmap-magnet" )
+mySimulator.parameters[ "detector" ] = makeDetectorPath( "ldmx-det-v12" )
 # you can choose any of the names of the directories in the Detectors/data directory to input to this python function
 ```
 Okay, `mySimulator` now is created and has been given a path to an LDMX detector description.
 What else is needed? Well, we need _at least_ one more thing. We need to tell the simulation _how_ to start the simulation. In Geant4 speak, this is called a "Primary Generator". In ldmx-sw, we already have several generators defined (more details on [Configuring the Simulation](https://github.com/LDMX-Software/ldmx-sw/wiki/Configuring-the-Simulation)), but for this simple example, we will just import a standard generator.
 ```python
 from LDMX.SimApplication import generators
-mySimulator.parameters[ "generators" ] = [ generators.farUpstreamSingle4GeVElectron() ]
+mySimulator.parameters[ "generators" ] = [ generators.single_4gev_e_upstream_tagger() ]
 ```
 Now you can add `mySimulator` to the process sequence:
 ```python
@@ -38,18 +38,6 @@ Run: `ldmx-app myConfig.py`
 ### Other Available Templates
 There are a lot of commonly used aspects of the simulation, so we have incorporated these common "templates" into the python interface for the simulation. This section is focused on listing these available templates and how to access them.
 
-#### Examples
-Access with: `from LDMX.SimApplication import examples`.
-
-This module contains a simulator for each generator. It is mainly there to give you an example of the python code you can use to configure your own simulation and for you to test that a certain generator is working in your ldmx-sw install. The functions available are
-
-Function | Description
----|---
-`basicOneElectron()` | Single 4GeV electron fired from upstream of target
-`lheExample(file)` | Use the input LHE file to generate primary vertices
-`gpsExample()` | Linear energy-distributed electrons fired from uniform-distributed plane
-`multiExample()` | Poisson-distributed 4GeV electrons fired from target
-
 #### Generators
 Access with: `from LDMX.SimApplication import generators`.
 
@@ -68,9 +56,9 @@ Both `ecal` and `target` modules have three functions that allow you to choose w
 
 Function | Description
 ---|---
-`photonNuclear()` | PN process biased up and filtered for in (ecal or target)
-`electronNuclear()` | EN process biased up and filtered for in (ecal or target)
-`darkBrem(massAPrime,lheFile)` | Sets A' mass to massAPrime (in MeV) and uses the input LHE file as vertices for the dark brem simulation [more detail here](https://github.com/LDMX-Software/ldmx-sw/wiki/Dark-Brem-(Signal)-Process)
+`photo_nuclear(detector,generator)` | PN process biased up and filtered for in (ecal or target)
+`electro_nuclear(detector,generator)` | EN process biased up and filtered for in target
+`dark_brem(massAPrime,lheFile,detector)` | Sets A' mass to massAPrime (in MeV) and uses the input LHE file as vertices for the dark brem simulation [more detail here](https://github.com/LDMX-Software/ldmx-sw/wiki/Dark-Brem-(Signal)-Process)
 
 ### More Advanced Details
 As I said earlier, you can definitely see all of the capabilities of `Simulator` by looking at the parameters that are available in the documentation (linked above). Two parameters that I would like to point out is `preInitCommands` and `postInitCommands`. These parameters are given directly to the Geant4 UI as a string, so you can still access Geant4 directly using these commands.
