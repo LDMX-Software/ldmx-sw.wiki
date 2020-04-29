@@ -85,7 +85,13 @@ p.libraries = [
 ]
 
 # import a template simulator and change some of its parameters
-from LDMX.SimApplication import examples as ex
+from LDMX.SimApplication import generators
+from LDMX.Detectors.makePath import makeDetectorPath
+
+mySim = ldmxcfg.Producer( "mySim" , "ldmx::Simulator" )
+mySim.parameters[ "detector" ] = makeDetectorPath( "ldmx-det-v12" )
+mySim.parameters[ "generators" ] = [ generators.single_4gev_e_upstream_tagger() ]
+mySim.parameters[ "runNumber" ] = 9001
 
 # import template reconstruction processors
 from LDMX.Ecal.ecalDigis import ecalDigis
@@ -94,7 +100,7 @@ from LDMX.EventProc.hcalDigis import hcalDigis
 
 # tell the process what sequence to do the processors in
 p.sequence = [
-    ex.basicOneElectron(),
+    mySim,
     ecalDigis, ecalRecon,
     hcalDigis
 ]
