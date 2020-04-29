@@ -77,33 +77,32 @@ Parameter | Type | Accessed By | Description
 --- | --- | --- | ---
 `actions` | vector of UserActions | RunManager | UserActions to plug into simulation
 
-The details of how each UserAction works and what parameters are used are (read: should be) documented within each of those classes. Hopefully, we will get around to documenting the UserActions and how to use them. Right now, we have a list of UserActions that have their own template. They are separated into two groups.
+The details of how each UserAction works and what parameters are used are (read: should be) documented within each of those classes. Hopefully, we will get around to documenting the UserActions and how to use them. Right now, we have a list of UserActions that have their own template.
 
-### Event Filters
+### Filters
 
-These UserActions abort the event if certain criteria aren't met; thus they filter out unwanted events from the simulation sample.
+These UserActions filter for specific behavior in the simulation. Some of them abort an event if certain criteria aren't met and others make sure tracks matching certain criteria are saved into the output simulation file.
 
-Access with: `from LDMX.Biasing import event_filters`
+Access with: `from LDMX.Biasing import filters`
+
+The first type of filter aborts events if certain requirements aren't met.
 
 Filter | Requirement on Event
 ---|---
-`targetBremFilter()` | "hard-enough" brem in the target (hard-enough defined by the parameters)
-`ecalPNFilter()` | PN interaction happens in the ECal
-`targetENFilter()` | EN interaction happens in the Target
-`targetPNFilter()` | PN interaction happens in the target
-`targetDarkFilter()` | dark brem happens in the target
+`target_brem_filter()` | "hard-enough" brem in the target (hard-enough defined by the parameters)
+`ecal_pn_filter()` | PN interaction happens in the ECal
+`target_en_filter()` | EN interaction happens in the Target
+`target_pn_filter()` | PN interaction happens in the target
+`target_ap_filter()` | dark brem happens in the target
+`tagger_veto_filter()` | Primary electron doesn't lose fall below 3.8 GeV before reaching target
 
-### Track Filters
-
-These UserActions look for tracks (what Geant4 call's individual particles) in Geant4 that match certain conditions and tell Geant4 (and our simulation) to save them in the output SimParticles collection.
-
-Access with: `from LDMX.Biasing import event_filters`
+The other type of filter looks for tracks (what Geant4 call's individual particles) in Geant4 that match certain conditions and tell Geant4 (and our simulation) to save them in the output SimParticles collection.
 
 Filter | Keeps all tracks...
 ---|---
-`keepPNTracks()` | produced by the PN interaction
-`keepENTracks()` | produced by the EN interaction
-`keepDarkTracks()` | produced by a dark brem
+`pn_track_filter()` | produced by the PN interaction
+`en_track_filter()` | produced by the EN interaction
+`ap_track_filter()` | produced by a dark brem
 
 
 Generators
@@ -115,10 +114,10 @@ Parameter | Type | Accessed By | Description
 `beamSpotSmear` | vector of doubles | PrimaryGeneratorAction | Define how much to smear the primary vertex in each of the Cartesian directions (x,y,z)
 `generators` | vector of PrimaryGenerators | PrimaryGeneratorManager | List the primary generators to use in this simulation run
 
-Like UserActions, PrimaryGenerator is a python class that you can create using the `LDMX.SimApplication.simcfg` python module. And actually, there are several helpful functions defined in the `LDMX.SimApplication.generators` python module. These helpful functions return the correct python class and set some helpful defaults. Look at that file for more details. The most widely used primary generator is a simple one: a single 4GeV electron fired from upstream of the target. You could use that generator in your simulation with the following lines:
+Like UserActions, PrimaryGenerator is a python class that you can create using the `LDMX.SimApplication.simcfg` python module. And actually, there are several helpful functions defined in the `LDMX.SimApplication.generators` python module. These helpful functions return the correct python class and set some helpful defaults. Look at that file for more details. The most widely used primary generator is a simple one: a single 4GeV electron fired from upstream of the tagger. You could use that generator in your simulation with the following lines:
 ```python
 from LDMX.SimApplication import generators
-simulation.parameters[ "generators" ] = [ generators.farUpstreamSingle4GeVElectron() ]
+simulation.parameters[ "generators" ] = [ generators.single_4gev_e_upstream_tagger() ]
 ```
 You can send generators parameters in the same way as EventProcessors and UserActions:
 ```python
@@ -202,7 +201,7 @@ Parameter | Type | Accessed By | Description
 
 This generator can generate multiple copies of the same primary particle with the same kinematics. The number of primaries it generates can also be Poisson distributed. Create one with:
 ```python
-myMPG = generators.mpg( "myMPG" )
+myMPG = generators.multi( "myMPG" )
 # set the parameters
 ```
 Here are the parameters you have access to:
