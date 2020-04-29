@@ -16,56 +16,6 @@ Application arguments affect the overall behavior of the `ldmx-app` application.
 
 Arguments after the `.py` file on the commandline will be passed to the script as normal arguments to the python script.  These can be used in many ways to adjust the behavior of the script.  Some examples are given below in the Tips and Tricks section.
 
-# The Configuration Script
-
-## An example configuration script
-```python
-#!/usr/bin/python
-
-import sys
-
-# we need the ldmx configuration package to construct ldmx objects
-from LDMX.Framework import ldmxcfg
-
-# first, we define the process, which must have a name which identifies this
-# processing pass ("pass name").
-p=ldmxcfg.Process("practice")
-
-# Currently, we need to explicitly identify plugin libraries which should be
-# loaded.  In future, we do not expect this be necessary
-p.libraries.append("libEventProc.so") #reconstruction processors
-p.libraries.append("libEcal.so") #ECal reconstruction processors
-p.libraries.append("libSimApplication.so") #simulation processor
-
-# load the template reconstruction configuration from its python file
-#    these templates define sensible default values for the parameters for these processors
-from LDMX.Ecal.ecalDigis import ecalDigis
-from LDMX.Ecal.ecalRecon import ecalRecon
-from LDMX.EventProc.hcalDigis import hcalDigis
-
-# But you can still change parameters if you want to
-#   change the noise level in the HCal (for testing)
-hcalDigis.parameters["meanNoise"] = 1.5
-    
-# load a simulator template to generate the simulated events
-#    Note: basicOneElectron is actually a function without any arguments
-#    that returns a processor, so you will need to put parentheses after it
-from LDMX.SimApplication.examples import basicOneElectron
-        
-# set the maximum number of events to process
-p.maxEvents=1000
-
-# Define the sequence of event processors to be run
-p.sequence=[ basicOneElectron() , hcalDigis , ecalDigis , ecalRecon ]
-
-# Provide the list of output files to produce
-#   When using the simulator to produce events, only one output file is necessary
-p.outputFiles=["ldmx_basicOneElectron_events.root"]
-
-# Utility function to interpret and print out the configuration to the screen
-print p
-```
-
 ## The Process Object
 
 The Process object represents the overall processing step.  It **must be included** in any `ldmx-app` configuration.  When the Process is constructed, the user must provide a processing pass name.  This processing pass name is used to identify the products in the data file and cannot be repeated when later processing the same file.  The pass name is useful when a file has been processed multiple times -- for example, when reprocessing a file with new calibration constants. 
