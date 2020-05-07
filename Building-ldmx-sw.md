@@ -28,36 +28,32 @@ Building ldmx-sw will require the installation of several dependencies. The foll
     * __Download__: https://gcc.gnu.org/git.html or use your package manager
     * __Installation__: https://gcc.gnu.org/install/ or use your package manager
 
-## External Packages
-
-You will first need to install or have available at your site a number of external dependencies before building the actual framework.
+## Required dependencies
 
 ### Boost
-The [boost](https://www.boost.org/) libraries for C++ give additional and well tested C++ tools that ldmx-sw uses occasionally instead of re-inventing the wheel. On Ubuntu, it is simple enough to install:
-```bash
-sudo apt install libboost-all-dev
-```
-_Note_: This package depends on (and therefore installs) the python 3.6 library. ldmx-sw depends on some functionality from python 2.7, so you will have to either remove the python 3.6 library or point ldmx-sw to python 2.7 specifically in the cmake command below.
+
+* __Boost > 1.60__
+    * Used for logging and provides additional C++ tools
+    * __Download__: https://www.boost.org/users/history/
+    * __Installation__: https://www.boost.org/doc/libs/1_61_0/more/getting_started/unix-variants.html or use your package manager.
 
 ### Xerces
 
-The [Xerces C++](http://xerces.apache.org/xerces-c/download.cgi) framework is required for GDML support in Geant4 so it must be installed first.
-
-You can install it from scratch using a series of commands such as the following:
-
-``` bash
-wget http://apache.mirrors.hoobly.com//xerces/c/3/sources/xerces-c-3.2.2.tar.gz
-tar -zxvf xerces-c-3.2.0.tar.gz
-cd xerces-c-3.2.0
-mkdir install
-cmake -DCMAKE_INSTALL_PREFIX=$PWD/install
-cmake --build . --target install
-cd install
-export XercesC_DIR=$PWD
-```
-Note that the `install` directory can technically be anywhere you wish. If you want to install xerces-c to `/usr/local/` and you have sudo access, you can.
-
-The *XercesC_DIR* environment variable is optional and for convenience.  Where you see these types of variables in these instructions, you may also substitute the actual full path to your local installation of that dependency.
+* __Xerces C++ > 3.2__
+    * Framework is required for GDML support in Geant4 so it must be installed first.
+    * __Download__: http://xerces.apache.org/xerces-c/download.cgi
+    * __Building on Linux__:
+        ``` bash
+        wget https://downloads.apache.org//xerces/c/3/sources/xerces-c-3.2.3.tar.gz
+        tar -zxvf xerces-c-3.2.0.tar.gz
+        cd xerces-c-3.2.0
+        mkdir build; mkdir install; cd build;
+        cmake -DCMAKE_INSTALL_PREFIX=../install ..
+        make -j16 install
+        cd ../install
+       export XercesC_DIR=$PWD 
+       ```
+    * __Notes__:  The `XercesC_DIR` environment variable is optional and for convenience.  The option `-j16` after the make command is used to specify the number of cores the build should use and should be set to a value appropriate to your system.
 
 ### Geant4
 
