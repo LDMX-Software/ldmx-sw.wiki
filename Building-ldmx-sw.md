@@ -57,35 +57,29 @@ Building ldmx-sw will require the installation of several dependencies. The foll
 
 ### Geant4
 
-You need to have a local Geant4 installation available with GDML enabled.  You can check for this by looking for the header files in the Geant4 include dir, e.g. by doing `ls G4GDML*.hh` from that directory.  If no files are found, then it is not enabled in your installation.
+* __Geant4 > 10.2.p03__
+    * Geant4 is the simulation engine used by LDMX.  LDMX uses a custom version of
+      Geant4 10.02.p03 that includes modifications to the Bertini Cascade model
+      and fixes to the calculation of the Gamma to mu+mu- matrix element. 
+    * __Building on Linux__: 
+     ``` bash
+     git clone -b LDMX.10.2.3_v0.3 --single-branch https://github.com/LDMXAnalysis/geant4.git 
+     cd geant4
+     mkdir build; cd build
+     cmake -DGEANT4_USE_GDML=ON -DGEANT4_INSTALL_DATA=ON -DXERCESC_ROOT_DIR=$XercesC_DIR \
+          -DGEANT4_USE_OPENGL_X11=ON -DCMAKE_INSTALL_PREFIX=../install ..
+     cmake --build . --target install
+     cd ../install
+     export G4DIR=$PWD
 
-LDMX uses a custom version of Geant4 10.02.p03 that includes modifications to the range in which the Bertini Cascade model is used and fixes to the calculation of the Gamma to mu+mu- matrix element.  This version of geant4 can be cloned from github as follows: 
-
-``` bash
-git clone -b LDMX.10.2.3_v0.3 --single-branch https://github.com/LDMXAnalysis/geant4.git 
-cd geant4
-```
-
-Geant4 is then built by issuing the following commands:
-
-``` bash
-mkdir build; cd build
-cmake -DGEANT4_USE_GDML=ON -DGEANT4_INSTALL_DATA=ON -DXERCESC_ROOT_DIR=$XercesC_DIR \
-    -DGEANT4_USE_OPENGL_X11=ON -DCMAKE_INSTALL_PREFIX=../install ..
-cmake --build . --target install
-cd ../install
-export G4DIR=$PWD
-```
-
-If you get errors about Xerces not being found, then check that the path you provided is correct and that the directory contains a lib dir with the Xerces so (shared library) files.
-
-Installing on Ubuntu laptops (us: Linux Mint) can require a couple of dependencies to fix the errors: EXPAT error, Could not find X11, Could not find X11 headers, Could not find OpenGL. Add `-DGEANT4_USE_SYSTEM_EXPAT=OFF'` to the CMake argument, before the last `..`, and install these dependencies before the CMake step:
-
-``` bash
-sudo apt install libx11-dev libxmu-dev libgl1-mesa-dev
-```
-
-After it is installed, you can source `geant4.sh` in the `bin` directory. This script defines the environment variable `G4DIR` which points to the installation.
+     ```
+     * __Notes__*: Installing on Ubuntu variants can require a couple of dependencies
+       to fix the errors: EXPAT error, Could not find X11, Could not find X11 
+       headers, Could not find OpenGL. Add `-DGEANT4_USE_SYSTEM_EXPAT=OFF'` to
+       the CMake argument, before the last `..`, and install these dependencies
+       before the CMake step:  After it is installed, you can source `geant4.sh`
+       in the `bin` directory. This script defines the environment variable
+      `G4DIR` which points to the installation.
 
 ### ROOT
 
