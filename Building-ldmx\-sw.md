@@ -7,21 +7,15 @@ Building ldmx-sw will require the installation of several dependencies. The foll
 
 ## Required Tools
 
-## Git
-
 * __Git__ 
     * Used for version control
     * __Download__: https://git-scm.com/download or simply use your package manager
     * __Notes__: Make sure `git` is added to your `PATH` environment variable before running CMake
 
-### CMake
-
 * __CMake > v3.0__ 
     * Used to generate a build configuration for your build system
     * __Download__: https://cmake.org/download
     * __Installation__: https://cmake.org/install/
-
-### GCC
 
 * __GCC > 7.0__
     * Need a modern compiler that supports the C++17 standard.
@@ -30,14 +24,10 @@ Building ldmx-sw will require the installation of several dependencies. The foll
 
 ## Required dependencies
 
-### Boost
-
 * __Boost > 1.60__
     * Used for logging and provides additional C++ tools
     * __Download__: https://www.boost.org/users/history/
     * __Installation__: https://www.boost.org/doc/libs/1_61_0/more/getting_started/unix-variants.html or use your package manager.
-
-### Xerces
 
 * __Xerces C++ > 3.2__
     * Framework is required for GDML support in Geant4 so it must be installed first.
@@ -55,25 +45,22 @@ Building ldmx-sw will require the installation of several dependencies. The foll
        ```
     * __Notes__:  The `XercesC_DIR` environment variable is optional and for convenience.  The option `-j16` after the make command is used to specify the number of cores the build should use and should be set to a value appropriate to your system.
 
-### Geant4
-
 * __Geant4 > 10.2.p03__
     * Geant4 is the simulation engine used by LDMX.  LDMX uses a custom version of
       Geant4 10.02.p03 that includes modifications to the Bertini Cascade model
       and fixes to the calculation of the Gamma to mu+mu- matrix element. 
     * __Building on Linux__: 
-     ``` bash
-     git clone -b LDMX.10.2.3_v0.3 --single-branch https://github.com/LDMXAnalysis/geant4.git 
-     cd geant4
-     mkdir build; cd build
-     cmake -DGEANT4_USE_GDML=ON -DGEANT4_INSTALL_DATA=ON -DXERCESC_ROOT_DIR=$XercesC_DIR \
-          -DGEANT4_USE_OPENGL_X11=ON -DCMAKE_INSTALL_PREFIX=../install ..
-     cmake --build . --target install
-     cd ../install
-     export G4DIR=$PWD
-
-     ```
-     * __Notes__*: Installing on Ubuntu variants can require a couple of dependencies
+        ``` bash
+        git clone -b LDMX.10.2.3_v0.3 --single-branch https://github.com/LDMXAnalysis/geant4.git 
+        cd geant4
+        mkdir build; cd build
+        cmake -DGEANT4_USE_GDML=ON -DGEANT4_INSTALL_DATA=ON -DXERCESC_ROOT_DIR=$XercesC_DIR \
+              -DGEANT4_USE_OPENGL_X11=ON -DCMAKE_INSTALL_PREFIX=../install ..
+        cmake --build . --target install
+        cd ../install
+        export G4DIR=$PWD
+        ```
+     * __Notes__: Installing on Ubuntu variants can require a couple of dependencies
        to fix the errors: EXPAT error, Could not find X11, Could not find X11 
        headers, Could not find OpenGL. Add `-DGEANT4_USE_SYSTEM_EXPAT=OFF'` to
        the CMake argument, before the last `..`, and install these dependencies
@@ -81,51 +68,26 @@ Building ldmx-sw will require the installation of several dependencies. The foll
        in the `bin` directory. This script defines the environment variable
       `G4DIR` which points to the installation.
 
-### ROOT
+* __ROOT > 6.0__
+    * The ROOT data structure is used for persistency of simulated and reconstructed objects and for creation of histograms.
+    * __Download__: https://root.cern.ch/downloading-root
+    * __Building on Linux__: 
+        ``` bash
+        wget https://root.cern.ch/download/root_v6.16.00.source.tar.gz
+        tar -zxvf root_v6.16.00.source.tar.gz
+        mkdir root-6.16.00-build
+        cd root-6.16.00-build
+        cmake -DCMAKE_INSTALL_PREFIX=../root-6.16.00-install -Dgdml=ON -Dcxx17=ON ..
+        make -j16 install
+        ``` 
+     * __Notes__: ROOT has many installation options and optional dependencies, and the [building ROOT documentation](https://root.cern.ch/building-root) covers this in full detail. When you source `thisroot.sh`, it defines the bash environment variable `ROOTSYS` to be the locations of the install.
 
-LDMX is standardizing on ROOT 6, and no support for ROOT 5 is planned.
+## Optional Dependencies
 
-ROOT has many installation options and optional dependencies, and the [building ROOT documentation](https://root.cern.ch/building-root) covers this in full detail.
-
-Some prerequisites under Ubuntu (if not sufficient, see Prerequisites page on ROOT website):
-```bash
-sudo apt install libxpm-dev libxft-dev libxext-dev libgl-dev libglu-dev libgsl-dev libpython2.7-dev
-```
-
-These commands should install a current version of ROOT locally:
-
-``` bash
-wget https://root.cern.ch/download/root_v6.16.00.source.tar.gz
-tar -zxvf root_v6.16.00.source.tar.gz
-mkdir root-6.16.00-build
-cd root-6.16.00-build
-cmake -DCMAKE_INSTALL_PREFIX=../root-6.16.00-install -Dgdml=ON -Dgnuinstall=ON -Dcxx17=ON ../root-6.16.00
-cmake --build . --target install
-```
-
-Depending on what extra tools you want to use in ROOT, you should supply your own extra CMake arguments to enable them. When you source `thisroot.sh`, it defines the bash environment variable `ROOTSYS` to be the locations of the install.
-
-### xgboost
-
-The `xgboost` library is used by the `EcalVetoProcessor` to run the boosted decision tree (BDT).
-If you don't need to run the ECal veto, this dependency is optional.
-The easiest way to install `xgboost` is to use `pip`:
-```bash
-pip install xgboost
-```
-Other methods can be found on [xgboost's documentation](https://xgboost.readthedocs.io/en/latest/build.html).
-
-### spdlog (optional)
-[spdlog](https://github.com/gabime/spdlog) is the logging library that we use. You can build and install it with the following commands.
-```bash
-git clone https://github.com/gabime/spdlog.git #copy source code
-cd spdlog && mkdir build && cd build #make and enter a build directory
-#the position independent code option is important to work with ldmx-sw
-cmake -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_POSITION_INDEPENDENT_CODE=ON ..
-make -j$(( $(nproc) < 4 ? $(nproc) : 4 )) #build with multiple processors
-make install #install to CMAKE_INSTALL_PREFIX
-```
-
+* __ONNXRuntime > 1.2__
+    * Scoring engine for machine learning models.  Used to load BDT and DNN models into ECal veto processors. 
+    * __Download__: https://github.com/microsoft/onnxruntime/releases/tag/v1.2.0
+    * __Notes__: Building from source requires a modern CMake version (> 3.14) and Python 3.0 and is not recommended.  Use the binaries if possible.
 
 # Building ldmx-sw
 
