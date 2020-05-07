@@ -17,14 +17,14 @@ Building ldmx-sw will require the installation of several dependencies. The foll
 ### CMake
 
 * __CMake > v3.0__ 
-    * __Reason__: Used to generate a build configuration for your build system
+    * Used to generate a build configuration for your build system
     * __Download__: https://cmake.org/download
     * __Installation__: https://cmake.org/install/
 
 ### GCC
 
 * __GCC > 7.0__
-    * __Reason__: Need a modern compiler that supports the C++17 standard.
+    * Need a modern compiler that supports the C++17 standard.
     * __Download__: https://gcc.gnu.org/git.html or use your package manager
     * __Installation__: https://gcc.gnu.org/install/ or use your package manager
 
