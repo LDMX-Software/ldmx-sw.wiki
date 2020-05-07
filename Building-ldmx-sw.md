@@ -1,28 +1,32 @@
-# Prerequisites
+Building ldmx-sw will require the installation of several dependencies. The following guide will walk you through the installation of those dependencies as well as ldmx-sw.
 
-You will need the following build tools available in your environment before beginning the installation.
+## Supported Platforms
+* Linux 
+    * __Tested on__: RedHat6 and CentOS7 with devtoolset-6/8, OpenSuse > 42.1, Ubuntu > 18.0)
+* Building on MacOS is not currently supported.
 
-### Linux
+## Required Tools
 
-The software has been built and tested on CentOS7 and RHEL6.  Using an older Linux releases such as RHEL6 or SLC6 will require you to install and use a more up to date compiler than the default system one. Mac iOS users have been able to compile ldmx-sw as well.
+## Git
 
-### git
-
-You are seeing this on GitHub, but make sure your computer has `git` installed. On Ubuntu:
-```bash
-sudo apt install git
-```
+* __Git__ 
+    * Used for version control
+    * __Download__: https://git-scm.com/download or simply use your package manager
+    * __Notes__: Make sure `git` is added to your `PATH` environment variable before running CMake
 
 ### CMake
 
-You should have at least CMake 3.0 installed on your machine, and preferably a current version from the [CMake website](https://cmake.org).  As of this writing, the current CMake version is the 3.6.2 release.  The installation will not work with any 2.x version of cmake, which is too old. On Ubuntu, the version of cmake in the repositories is new enough:
-```
-sudo apt install cmake && sudo apt upgrade
-```
+* __CMake > v3.0__ 
+    * __Reason__: Used to generate a build configuration for your build system
+    * __Download__: https://cmake.org/download
+    * __Installation__: https://cmake.org/install/
 
 ### GCC
 
-You will need a version of GCC that supports the C++-17 standard. GCC version 7.0 is the first version that supports this standard, but a lot of ldmx-sw has been developed using GCC 8.2.
+* __GCC > 7.0__
+    * __Reason__: Need a modern compiler that supports the C++17 standard.
+    * __Download__: https://gcc.gnu.org/git.html or use your package manager
+    * __Installation__: https://gcc.gnu.org/install/ or use your package manager
 
 ## External Packages
 
