@@ -58,6 +58,7 @@ Building ldmx-sw will require the installation of several dependencies. The foll
               -DGEANT4_USE_OPENGL_X11=ON -DCMAKE_INSTALL_PREFIX=../install ..
         cmake --build . --target install
         cd ../install
+        source bin/geant4.sh
         export G4DIR=$PWD
         ```
      * __Notes__: Installing on Ubuntu variants can require a couple of dependencies
@@ -79,6 +80,8 @@ Building ldmx-sw will require the installation of several dependencies. The foll
         cd root-6.16.00-build
         cmake -DCMAKE_INSTALL_PREFIX=../root-6.16.00-install -Dgdml=ON -Dcxx17=ON ..
         make -j16 install
+        cd ../root-6.16.00-install
+        source bin/thisroot.sh
         ``` 
      * __Notes__: ROOT has many installation options and optional dependencies, and the [building ROOT documentation](https://root.cern.ch/building-root) covers this in full detail. When you source `thisroot.sh`, it defines the bash environment variable `ROOTSYS` to be the locations of the install.
 
@@ -91,31 +94,26 @@ Building ldmx-sw will require the installation of several dependencies. The foll
 
 # Building ldmx-sw
 
-Now that Geant4 and ROOT are installed with GDML support, you should be able to compile the LDMX software framework. We have finally made it!
-
-First, you need to download the `ldmx-sw` repository and make a build directory.
+Start by cloning the `ldmx-sw` repository and make a build directory.
 ```bash
 git clone https://github.com/LDMX-Software/ldmx-sw.git
-cd ldmx-sw
-mkdir build; cd build;
+cd ldmx-sw; mkdir build; cd build;
 ```
+Configuring the build via CMake can be done as follows
 
-You need to tell `ldmx-sw` where its dependencies are. There are a few ways to do this. The simpler way is to `source` various setup scripts of the dependencies:
 ```bash
-source <path-to-root-install>/bin/thisroot.sh
-source <path-to-geant4-install>/bin/geant4.sh
+cmake -DGeant4_DIR=$G4DIR -DROOT_DIR=$ROOTDIR -DXercesC_DIR=$XercesC_DIR -DCMAKE_INSTALL_PREFIX=../install ..  
 ```
-
-But not all of our dependencies have a setup script, so you do need to provide some parameters to `cmake`. If you don't want to run these setup scripts (for whatever reason), you can provide more `cmake` parameters to define where these dependencies are. Here is an example `cmake` command. The `cmake` command needs to be run from within the build directory and it may change depending on what your specific building environment is.
-```bash
-cmake -DCMAKE_INSTALL_PREFIX=../install -DXercesC_DIR=<path-to-xerces-c-install> ../
+In some instances, a non-system installation of python will be needed.  In this case, the environmental variable `$PYTHONHOME` needs to be set to point to your python build. The above `cmake` command should then be modified as follows:
+``` bash
+ -DPYTHON_EXECUTABLE=`which python` -DPYTHON_INCLUDE_DIR=$PYTHONHOME/include/python2.7 -DPYTHON_LIBRARY=$PYTHONHOME/lib/libpython2.7.so 
 ```
 
 After the `cmake` step exits without any errors, you can build and install `ldmx-sw` with the following command
 ```bash
-cmake --build . --target install -- -j$(( $(nproc) < 5 ? $(nproc) : 4))
+cmake --build . --target install -- -j16
 ```
-Now you have an installation of *ldmx-sw* in the *ldmx-sw-install* directory. _Note:_ The nonsense after the double dash `--` is just there to calculate how many processors your computer has. You can just leave everything after and including the double dash or you can change the number after `-j` to the number of processors you want to allow the build to use.
+Now you have an installation of *ldmx-sw* in the *../install* directory. _Note:_ The number after the `-j` should be changed to reflect the number of processors you want to allow the build to use.
 
 ## Setting Up the Environment 
 
