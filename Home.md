@@ -3,7 +3,7 @@ Welcome to the ldmx-sw wiki!
 _Note: We are in the middle of a large transition to ldmx-sw v2.0, so a lot of the documentation on this wiki has not been updated to the newer software._
 
 ## Getting Started
-* [Tutorial Slides by Tom](https://indico.fnal.gov/event/24343/attachments/127901/154494/EichlersmithT_2020_05_05_ldmxsw2_tutorial.pdf)
+* [Tutorial Slides by Tom](https://indico.fnal.gov/event/24343/attachments/127901/154494/EichlersmithT_2020_05_05_ldmxsw2_tutorial.pdf) (requires access to the LDMX space on the FNAL indico)
 * [Building and Installing ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Building-ldmx%E2%80%90sw)
 * [Startup Excercises](https://github.com/LDMX-Software/ldmx-sw/wiki/Startup-Exercises)
 * [Processing Outside ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Processing-Outside-of-ldmx-sw)
