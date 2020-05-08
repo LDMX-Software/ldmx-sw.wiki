@@ -3,7 +3,7 @@ Welcome to the ldmx-sw wiki!
 _Note: We are in the middle of a large transition to ldmx-sw v2.0, so a lot of the documentation on this wiki has not been updated to the newer software._
 
 ## Getting Started
-* [Installing ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Installing-ldmx-sw)
+* [Building and Installing ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Building-ldmx)
 * [Startup Excercises](https://github.com/LDMX-Software/ldmx-sw/wiki/Startup-Exercises)
 * [Processing Outside ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Processing-Outside-of-ldmx-sw)
 * [Running and Configuring `ldmx-app`](https://github.com/LDMX-Software/ldmx-sw/wiki/Running-and-configuring-ldmx-app)
