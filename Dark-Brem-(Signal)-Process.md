@@ -42,4 +42,4 @@ The _Negatives_ category for `ForwardOnly` motivates a "dictionary" of LHE event
 ---
 # Old Simulation Style
 
-The old simulation style used the LHEPrimaryGenerator to setup the electron and A' as primaries. The vertex of the primaries imported from the LHE files would be smeared around the target, but the electron's energy would stay fixed at the energy simulated for the LHE files.
+The old simulation style used the [LHEPrimaryGenerator](https://github.com/LDMX-Software/ldmx-sw/wiki/Configuring-the-Simulation#lhe-vertices-as-primaries) to setup the electron and A' as primaries. The vertex of the primaries imported from the LHE files would be smeared around the target, but the electron's energy would stay fixed at the energy simulated for the LHE files.
