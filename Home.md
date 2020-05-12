@@ -1,14 +1,18 @@
-Welcome to the ldmx-sw wiki!
-
-_Note: We are in the middle of a large transition to ldmx-sw v2.0, so a lot of the documentation on this wiki has not been updated to the newer software._
+[[https://github.com/LDMX-Software/ldmx-software.github.io/blob/master/img/ldmx_logo_dark.png|alt=LDMX_logo]]
 
 ## Getting Started
-* [Tutorial Slides by Tom](https://indico.fnal.gov/event/24343/attachments/127901/154494/EichlersmithT_2020_05_05_ldmxsw2_tutorial.pdf) (requires access to the LDMX space on the FNAL indico)
 * [Building and Installing ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Building-ldmx%E2%80%90sw)
-* [Startup Excercises](https://github.com/LDMX-Software/ldmx-sw/wiki/Startup-Exercises)
-* [Processing Outside ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Processing-Outside-of-ldmx-sw)
 * [Running and Configuring `ldmx-app`](https://github.com/LDMX-Software/ldmx-sw/wiki/Running-and-configuring-ldmx-app)
 * [Generating Simulation Samples](https://github.com/LDMX-Software/ldmx-sw/wiki/Generating-Simulation-Samples)
+* [Processing Outside ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Processing-Outside-of-ldmx-sw)
+* __Tutorials__:
+    * [Overview of ldmx-sw with examples specific to running at SLAC](https://tinyurl.com/y9lzvzwv)
+    * [ldmx-sw tutorial](https://tinyurl.com/yd4w4vtf) (requires access to the LDMX space on the FNAL indico)
+    * [Excercises](https://github.com/LDMX-Software/ldmx-sw/wiki/Startup-Exercises)
+
+## SLAC Specific
+* [Getting Started at SLAC](https://github.com/LDMX-Software/ldmx-sw/wiki/Getting-Started-with-ldmx-sw-at-SLAC)
+* [Submitting Jobs to the Batch Farm](https://github.com/LDMX-Software/ldmx-sw/wiki/Submitting-Jobs-to-the-Batch-Farm)
 
 ## More Detail
 * [Full Documentation on GitHub Pages](https://ldmx-software.github.io/ldmx-sw/html/index.html)
@@ -19,6 +23,3 @@ _Note: We are in the middle of a large transition to ldmx-sw v2.0, so a lot of t
 * [Adding a new class to the ROOT Dictionary](https://github.com/LDMX-Software/ldmx-sw/wiki/Adding-a-new-class-to-the-ldmx-framework-ROOT-dictionary)
 * [Dark Brem (Signal) Process](https://github.com/LDMX-Software/ldmx-sw/wiki/Dark-Brem-(Signal)-Process)
 
-## SLAC Specific
-* [Getting Started at SLAC](https://github.com/LDMX-Software/ldmx-sw/wiki/Getting-Started-with-ldmx-sw-at-SLAC)
-* [Submitting Jobs to the Batch Farm](https://github.com/LDMX-Software/ldmx-sw/wiki/Submitting-Jobs-to-the-Batch-Farm)
