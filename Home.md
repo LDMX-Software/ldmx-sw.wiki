@@ -1,4 +1,6 @@
-[[https://github.com/LDMX-Software/ldmx-software.github.io/blob/master/img/ldmx_logo_dark.png|alt=LDMX_logo]]
+<p align="center">
+    <img src="https://github.com/LDMX-Software/ldmx-software.github.io/blob/master/img/ldmx_logo_dark.png" width="500">
+</p>
 
 ## Getting Started
 * [Building and Installing ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Building-ldmx%E2%80%90sw)
