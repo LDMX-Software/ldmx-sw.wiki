@@ -15,3 +15,35 @@ Catch2 allows us to organize our tests into labels so that the user can run a sp
  - `[performance]` --> test checking the performance of certain functions (e.g. how long do they take? how much memory they use...)
 
 Please follow these guidelines when writing a new test and please write tests often. Unit testing allows us to move forward with developments a lot quicker because we can validate changes quickly.
+
+---
+
+Just to give you an example, here is a basic test that would be compiled into the `ldmx-test` executable.
+
+```c++
+//file is MyModule/test/MyTest.cxx
+#include "Exception/catch.hpp" //for TEST_CASE, REQUIRE, and other Catch2 macros
+
+/**
+ * my test
+ * 
+ * What does this test?
+ *  - I can compile my own test.
+ */
+TEST_CASE( "My first test can compile." , "[MyModule][function][meta-test]" ) {
+    
+    std::cout << "My first test!" << std::endl;
+
+    // this will pass
+    CHECK( 2 == 1 + 1 );
+
+    // this will fail but continue processing
+    CHECK( 2 == 1 );
+
+    // this will fail and end processing
+    REQUIRE( 2 == 1 );
+
+    // this will not be run
+    std::cout << "I won't get here!" << std::endl;
+} //my test
+```
