@@ -10,7 +10,7 @@ Catch2 allows us to organize our tests into labels so that the user can run a sp
 3. Provide a detailed, one sentence description for your test as the title (spaces are allowed).
 4. Use one of the following additional labels as applicable:
  - `[physics]` --> tests that validate that physics is working as we expect (e.g. biasing up PN produces events with PN in them in the correct volume)
- - `[function]` --> tests that a certain ability successfully runs the way we expect it (e.g. providing multiple input files and one output file runs without segmentation fault and provides the correct information to all processors)
+ - `[functionality]` --> tests that a certain ability successfully runs the way we expect it (e.g. providing multiple input files and one output file runs without segmentation fault and provides the correct information to all processors)
  - `[dev]` --> test is in development and may have undefined behavior
  - `[performance]` --> test checking the performance of certain functions (e.g. how long do they take? how much memory they use...)
 
@@ -30,7 +30,7 @@ Just to give you an example, here is a basic test that would be compiled into th
  * What does this test?
  *  - I can compile my own test.
  */
-TEST_CASE( "My first test can compile." , "[MyModule][function][meta-test]" ) {
+TEST_CASE( "My first test can compile." , "[MyModule][meta-test]" ) {
     
     std::cout << "My first test!" << std::endl;
 
