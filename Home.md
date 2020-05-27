@@ -17,7 +17,7 @@
 * [Submitting Jobs to the Batch Farm](https://github.com/LDMX-Software/ldmx-sw/wiki/Submitting-Jobs-to-the-Batch-Farm)
 
 ## More Detail
-* [Full Documentation on GitHub Pages](https://ldmx-software.github.io/ldmx-sw/html/index.html)
+* [Full Documentation on GitHub Pages](https://ldmx-software.github.io/)
 * [Configuring the Simulation](https://github.com/LDMX-Software/ldmx-sw/wiki/Configuring-the-Simulation)
 * [Contributing to ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Contributing-to-ldmx-sw)
 * [Unit Testing in ldmx-sw](https://github.com/LDMX-Software/ldmx-sw/wiki/Unit-Testing-in-ldmx-sw)
