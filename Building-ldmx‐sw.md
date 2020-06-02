@@ -34,7 +34,7 @@ Building ldmx-sw will require the installation of several dependencies. The foll
     * __Download__: http://xerces.apache.org/xerces-c/download.cgi
     * __Building on Linux__:
         ``` bash
-        wget https://downloads.apache.org//xerces/c/3/sources/xerces-c-3.2.3.tar.gz
+        wget http://archive.apache.org/dist/xerces/c/3/sources/xerces-c-3.2.0.tar.gz
         tar -zxvf xerces-c-3.2.0.tar.gz
         cd xerces-c-3.2.0
         mkdir build; mkdir install; cd build;
