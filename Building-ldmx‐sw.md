@@ -96,7 +96,7 @@ Building ldmx-sw will require the installation of several dependencies. The foll
 
 Start by cloning the `ldmx-sw` repository and make a build directory.
 ```bash
-git clone https://github.com/LDMX-Software/ldmx-sw.git
+git clone --branch v2.0.0 https://github.com/LDMX-Software/ldmx-sw.git
 cd ldmx-sw; mkdir build; cd build;
 ```
 Configuring the build via CMake can be done as follows
