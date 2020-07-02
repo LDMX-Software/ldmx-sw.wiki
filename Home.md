@@ -1,3 +1,6 @@
+## Go to [ldmx-software.github.io](https://ldmx-software.github.io/) for the most up-to-date documenation.
+This wiki is in the process of being deprecated.
+
 <p align="center">
     <img src="https://github.com/LDMX-Software/ldmx-software.github.io/blob/master/img/ldmx_logo_dark.png" width="500">
 </p>
