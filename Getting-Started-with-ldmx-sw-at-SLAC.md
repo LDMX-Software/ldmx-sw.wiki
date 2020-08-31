@@ -22,19 +22,26 @@ The group installation can be setup by using issuing the following commands:
 ```bash
 cd /nfs/slac/g/ldmx/users/$USER
 scl enable devtoolset-8 bash  
-cp /nfs/slac/g/ldmx/software/setup_gcc8.3.1_cos7.sh .
-source /nfs/slac/g/ldmx/users/$USER/setup_gcc8.3.1_cos7.sh
+source /nfs/slac/g/ldmx/software/setup_gcc8.3.1_py3.8_cos7.sh
 ```
 
 You can test that the installation is correctly setup by running
 ```
-ldmx-test 
+run_test 
 ```
 And you should see the following if the paths are successfully set: 
 ```
 ===============================================================================
-All tests passed (6 assertions in 1 test case)
+All tests passed (xxx assertions in xxx test case)
 ```
+
+#### Bonus Tip:
+
+Put the following into your `.bash_profile` so that it is easier to setup the ldmx environment.
+```bash
+alias ldmxstable='source scl_source enable devtoolset-8; source /nfs/slac/g/ldmx/software/setup_gcc8.3.1_py3.8_cos7.sh'
+```
+Then you can setup the ldmx environment by just running `ldmxstable`. This "stable" environment uses the group installation of ldmx-sw and it's helpful when submitting jobs to the batch.
 
 ### Setting Up the Environment for local development
 
@@ -46,26 +53,20 @@ scl enable devtoolset-8 bash
 cp /nfs/slac/g/ldmx/software/local_setup_gcc8.3.1_cos7.sh .
 source /nfs/slac/g/ldmx/users/$USER/local_setup_gcc8.3.1_cos7.sh
 ```
-#### Bonus Tip:
 
-Put the following into your `.bash_profile` so that it is easier to setup the ldmx working environment.
-```bash
-alias ldmxstable='source scl_source enable devtoolset-8; source /nfs/slac/g/ldmx/software/setup_gcc8.3.1_cos7.sh'
-```
-Then you can setup the ldmx environment by just running `ldmxstable`. This "stable" environment uses the group installation of ldmx-sw, so it is helpful for running longer jobs.
 
 ### Building `ldmx-sw`
 
 Clone the ldmx-sw git repository into your personal directory 
 
 ```bash 
-git clone git@github.com:LDMX-Software/ldmx-sw.git
+git clone --recursive git@github.com:LDMX-Software/ldmx-sw.git
 ```
 
 or
 
 ```bash 
-git clone https://github.com/LDMX-Software/ldmx-sw.git
+git clone --recursive https://github.com/LDMX-Software/ldmx-sw.git
 ```
 
 This requires you to have already [set-up a git configuration file](https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration). 
@@ -74,7 +75,7 @@ Configuring the build via CMake can be done as follows:
 
 ```bash
 cd ldmx-sw; mkdir build; cd build
-cmake -DGeant4_DIR=$G4DIR -DROOT_DIR=$ROOTDIR -DXercesC_DIR=$XercesC_DIR -DPYTHON_EXECUTABLE=`which python` -DPYTHON_INCLUDE_DIR=$PYTHONHOME/include/python2.7 -DPYTHON_LIBRARY=$PYTHONHOME/lib/libpython2.7.so -DCMAKE_INSTALL_PREFIX=../install ..
+cmake -DBUILD_TESTS=ON ..
 ```
 
 Issuing the `make` command then builds `ldmx-sw`
@@ -98,4 +99,14 @@ and re-sourcing `local_setup_gcc8.3.1_cos7.sh`
 
 ```bash
 source /nfs/slac/g/ldmx/users/$USER/local_setup_gcc8.3.1_cos7.sh
+```
+
+You can test that the installation is correctly setup by running
+```
+run_test 
+```
+And you should see the following if the paths are successfully set: 
+```
+===============================================================================
+All tests passed (xxx assertions in xxx test case)
 ```
