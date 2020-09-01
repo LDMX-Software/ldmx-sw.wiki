@@ -10,14 +10,12 @@ The procedure that has been followed is reported here:
 
 - Build the library
 
-`cd tbb`
-
+`cd tbb`  
 `make -j16`
 
 - Run the script for forming the cmake files and setup the installation location
 
-`cd cmake`
-
+`cd cmake`  
 `cmake -DINSTALL_DIR=../ -DSYSTEM_NAME=Linux -DLIB_PATH=../lib/ -DINC_PATH=../include -P tbb_config_installer.cmake`
 
 - Add the tbb location to the setup script for ldmx 
