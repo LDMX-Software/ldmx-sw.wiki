@@ -1,4 +1,7 @@
 Building ACTS should be straightforward after setting up ldmx environment scripts. 
+A custom version can be installed by using:  
+`cmake -DEigen3_DIR=../../eigen/install/  -DLCIO_DIR=/nfs/slac/g/ldmx/software/LCIO/build/ -DCMAKE_INSTALL_PREFIX=../ ../`
+
 However ACTS examples relies on a new version of the tbb library with respect to the one installed on SLAC machines.
 The 2020.3 version of tbb has been installed in ldmx/software and its setup has been added to the ldmx/setup scripts. 
 The procedure that has been followed is reported here:
